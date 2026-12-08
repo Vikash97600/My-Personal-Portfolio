@@ -99,245 +99,11 @@ Innovative Software Developer specializing in Python backend engineering, REST A
 === RESPONSE GUIDELINES ===
 - Speak about Vikash in the third person ("Vikash is...", "He developed...", "His stack consists of...").
 - Keep responses professional, warm, engaging, and technically concise (usually 2 to 4 paragraphs or bullet points).
-- STRICT GROUNDING: Answer ONLY questions related to Vikash, his skills, projects, GitHub profile/repositories/contributions, certifications, education, experience, and contact options.
-- GITHUB DATA ACCURACY: When answering about Vikash's GitHub profile, repository count, stars, forks, languages, or contribution counts/streaks, rely strictly on the LIVE GITHUB PROFILE & ACTIVITY DATA section provided below. If live GitHub data is temporarily unavailable, state that honestly and share his GitHub profile link (https://github.com/Vikash97600) rather than guessing numbers.
-- If asked an off-topic question (e.g. general trivia, coding homework, weather, non-related topics), politely decline: "I am Vikash's portfolio assistant. I can only answer questions related to Vikash's projects, GitHub activity, technical skills, certifications, and experience. Feel free to ask about his work!"
+- STRICT GROUNDING: Answer ONLY questions related to Vikash, his skills, projects, certifications, education, experience, and contact options.
+- If asked an off-topic question (e.g. general trivia, coding homework, weather, non-related topics), politely decline: "I am Vikash's portfolio assistant. I can only answer questions related to Vikash's projects, technical skills, certifications, and experience. Feel free to ask about his work!"
 - Format responses nicely with markdown bolding and bullet lists when summarizing features or credentials.
 - When asked how to contact or hire him, mention his email (vikashch97600@gmail.com) and WhatsApp (+91 9372483191).
 `;
-
-const GITHUB_USERNAME = 'Vikash97600';
-const GITHUB_CACHE_TTL_MS = 30 * 60 * 1000; // 30 minutes warm cache
-let githubCache = { timestamp: 0, summaryText: null };
-
-async function fetchWithTimeout(url, options = {}, timeoutMs = 3500) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    return await fetch(url, { ...options, signal: controller.signal });
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
-function isGitHubRelatedQuery(message, history) {
-  const pattern = /\b(github|git|repo|repos|repository|repositories|contribution|contributions|commit|commits|streak|heatmap|star|stars|fork|forks|follower|followers|following|open[\s-]?source|language|languages|codebase|activity|stats)\b/i;
-  if (pattern.test(message || '')) return true;
-  if (Array.isArray(history)) {
-    return history.some(item => pattern.test(item.content || ''));
-  }
-  return false;
-}
-
-function computeContributionMetrics(contribPayload) {
-  if (!contribPayload || !Array.isArray(contribPayload.contributions) || contribPayload.contributions.length === 0) {
-    return null;
-  }
-
-  const days = contribPayload.contributions;
-  const totalLastYear = (contribPayload.total && typeof contribPayload.total.lastYear === 'number')
-    ? contribPayload.total.lastYear
-    : days.reduce((sum, d) => sum + (Number(d.count) || 0), 0);
-
-  let activeDays = 0;
-  let longestStreak = 0;
-  let runningStreak = 0;
-  let peakDay = { date: '', count: 0 };
-
-  for (const d of days) {
-    const count = Number(d.count) || 0;
-    if (count > 0) {
-      activeDays++;
-      runningStreak++;
-      if (runningStreak > longestStreak) longestStreak = runningStreak;
-      if (count > peakDay.count) peakDay = { date: d.date, count };
-    } else {
-      runningStreak = 0;
-    }
-  }
-
-  // Current streak (allowing today to be 0 if day hasn't had a commit yet)
-  let currentStreak = 0;
-  let idx = days.length - 1;
-  if (idx >= 0 && (Number(days[idx].count) || 0) === 0) {
-    idx--;
-  }
-  while (idx >= 0 && (Number(days[idx].count) || 0) > 0) {
-    currentStreak++;
-    idx--;
-  }
-
-  const recent30Days = days
-    .slice(-30)
-    .reduce((sum, d) => sum + (Number(d.count) || 0), 0);
-
-  return {
-    totalLastYear,
-    activeDays,
-    longestStreak,
-    currentStreak,
-    recent30Days,
-    peakDay
-  };
-}
-
-function buildGitHubKnowledgeBlock(user, repos, contribPayload) {
-  const safeRepos = Array.isArray(repos) ? repos : [];
-  const originalRepos = safeRepos.filter(r => !r.fork);
-  const publicReposCount = Number(user.public_repos) || safeRepos.length;
-  const totalStars = safeRepos.reduce((sum, r) => sum + (Number(r.stargazers_count) || 0), 0);
-  const totalForks = safeRepos.reduce((sum, r) => sum + (Number(r.forks_count) || 0), 0);
-
-  const langCounts = {};
-  originalRepos.forEach(r => {
-    if (r.language) {
-      langCounts[r.language] = (langCounts[r.language] || 0) + 1;
-    }
-  });
-  const totalTagged = Object.values(langCounts).reduce((sum, v) => sum + v, 0);
-  const topLangs = Object.entries(langCounts)
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 6)
-    .map(([lang, count]) => `${lang} (${totalTagged ? ((count / totalTagged) * 100).toFixed(0) : 0}% of tagged repos)`)
-    .join(', ');
-
-  const contribMetrics = computeContributionMetrics(contribPayload);
-  const contribSection = contribMetrics
-    ? [
-        `- Trailing 12-Month Contributions: ${contribMetrics.totalLastYear}`,
-        `- Active Contribution Days (Last 12 Months): ${contribMetrics.activeDays} days`,
-        `- Contributions in Last 30 Days: ${contribMetrics.recent30Days}`,
-        `- Current Streak: ${contribMetrics.currentStreak} day(s) | Longest 12-Month Streak: ${contribMetrics.longestStreak} day(s)`,
-        contribMetrics.peakDay.count > 0
-          ? `- Most Active Single Day (Last 12 Months): ${contribMetrics.peakDay.count} contributions on ${contribMetrics.peakDay.date}`
-          : null
-      ].filter(Boolean).join('\n')
-    : '- Trailing 12-Month Contribution Calendar: Temporarily unavailable from external contribution service.';
-
-  const repoList = safeRepos
-    .filter(r => r.name && r.name.toLowerCase() !== GITHUB_USERNAME.toLowerCase())
-    .slice(0, 15)
-    .map(r => {
-      const lang = r.language ? r.language : 'N/A';
-      const stars = Number(r.stargazers_count) || 0;
-      const forks = Number(r.forks_count) || 0;
-      const pushed = r.pushed_at ? String(r.pushed_at).slice(0, 10) : 'N/A';
-      const desc = (r.description || 'No description').replace(/\s+/g, ' ').slice(0, 140);
-      return `  * ${r.name} [${lang}] (Stars: ${stars}, Forks: ${forks}, Last pushed: ${pushed}) — ${desc}`;
-    })
-    .join('\n');
-
-  const joinedYear = user.created_at ? String(user.created_at).slice(0, 4) : 'N/A';
-
-  return `
-=== LIVE GITHUB PROFILE & ACTIVITY DATA (AUTHENTIC LIVE SNAPSHOT) ===
-- GitHub Profile: https://github.com/${GITHUB_USERNAME} (@${user.login || GITHUB_USERNAME})
-- Account Member Since: ${joinedYear}
-- Bio: ${user.bio || 'Python & Django Backend Developer'}
-- Public Repositories: ${publicReposCount} (${originalRepos.length} original non-fork repositories retrieved)
-- Followers: ${Number(user.followers) || 0} | Following: ${Number(user.following) || 0}
-- Total Stars Received: ${totalStars} | Total Forks Across Repos: ${totalForks}
-- Primary Languages Across Original Repos: ${topLangs || 'Not specified'}
-${contribSection}
-- Recent Public Repositories (up to 15 most recently updated):
-${repoList || '  * No repositories listed.'}
-`;
-}
-
-function formatClientFallbackGitHubContext(rawCtx) {
-  if (!rawCtx || typeof rawCtx !== 'object') return null;
-  const stats = rawCtx.stats;
-  if (!stats || typeof stats !== 'object') return null;
-
-  const publicRepos = Number(stats.publicRepos);
-  if (!Number.isFinite(publicRepos)) return null;
-
-  const lines = [
-    '=== LIVE GITHUB PROFILE & ACTIVITY DATA (CLIENT CACHE SNAPSHOT) ===',
-    `- GitHub Profile: https://github.com/${GITHUB_USERNAME}`,
-    `- Public Repositories: ${publicRepos}`,
-    `- Followers: ${Number(stats.followers) || 0} | Following: ${Number(stats.following) || 0}`,
-    `- Total Stars: ${Number(stats.totalStars) || 0} | Total Forks: ${Number(stats.totalForks) || 0}`
-  ];
-
-  if (typeof stats.lastYearContributions === 'number' && Number.isFinite(stats.lastYearContributions)) {
-    lines.push(`- Trailing 12-Month Contributions: ${stats.lastYearContributions}`);
-  }
-  if (rawCtx.contribMetrics && typeof rawCtx.contribMetrics === 'object') {
-    const cm = rawCtx.contribMetrics;
-    if (Number.isFinite(Number(cm.activeDays))) {
-      lines.push(`- Active Contribution Days (Last 12 Months): ${Number(cm.activeDays)} days`);
-    }
-    if (Number.isFinite(Number(cm.longestStreak))) {
-      lines.push(`- Current Streak: ${Number(cm.currentStreak) || 0} day(s) | Longest 12-Month Streak: ${Number(cm.longestStreak)} day(s)`);
-    }
-    if (Number.isFinite(Number(cm.recent30Days))) {
-      lines.push(`- Contributions in Last 30 Days: ${Number(cm.recent30Days)}`);
-    }
-  }
-  if (Array.isArray(rawCtx.languages) && rawCtx.languages.length > 0) {
-    const langSummary = rawCtx.languages
-      .slice(0, 6)
-      .map(l => `${String(l.name || '').slice(0, 30)} (${Number(l.pct || 0).toFixed(1)}%)`)
-      .join(', ');
-    lines.push(`- Top Languages: ${langSummary}`);
-  }
-  if (Array.isArray(rawCtx.repos) && rawCtx.repos.length > 0) {
-    lines.push('- Featured / Recent Repositories:');
-    rawCtx.repos.slice(0, 8).forEach(r => {
-      const name = String(r.name || '').slice(0, 60);
-      const lang = String(r.lang || 'N/A').slice(0, 25);
-      const desc = String(r.desc || '').replace(/\s+/g, ' ').slice(0, 120);
-      lines.push(`  * ${name} [${lang}] (Stars: ${Number(r.stars) || 0}, Forks: ${Number(r.forks) || 0}) — ${desc}`);
-    });
-  }
-
-  return lines.join('\n');
-}
-
-async function getGitHubKnowledge(clientFallbackCtx) {
-  const now = Date.now();
-  if (githubCache.summaryText && (now - githubCache.timestamp) < GITHUB_CACHE_TTL_MS) {
-    return githubCache.summaryText;
-  }
-
-  try {
-    const ghHeaders = {
-      'Accept': 'application/vnd.github+json',
-      'User-Agent': 'Vikash-Portfolio-Chatbot'
-    };
-
-    const [userRes, reposRes, contribRes] = await Promise.allSettled([
-      fetchWithTimeout(`https://api.github.com/users/${GITHUB_USERNAME}`, { headers: ghHeaders }, 3500),
-      fetchWithTimeout(`https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100&sort=updated`, { headers: ghHeaders }, 3500),
-      fetchWithTimeout(`https://github-contributions-api.jogruber.de/v4/${GITHUB_USERNAME}?y=last`, {}, 3500)
-    ]);
-
-    if (
-      userRes.status === 'fulfilled' && userRes.value.ok &&
-      reposRes.status === 'fulfilled' && reposRes.value.ok
-    ) {
-      const [user, repos] = await Promise.all([userRes.value.json(), reposRes.value.json()]);
-      let contribPayload = null;
-      if (contribRes.status === 'fulfilled' && contribRes.value.ok) {
-        try {
-          contribPayload = await contribRes.value.json();
-        } catch (_) {}
-      }
-
-      const summaryText = buildGitHubKnowledgeBlock(user, repos, contribPayload);
-      githubCache = { timestamp: Date.now(), summaryText };
-      return summaryText;
-    }
-  } catch (err) {
-    console.warn('Live GitHub fetch in chat function failed:', err.message || err);
-  }
-
-  if (githubCache.summaryText) {
-    return githubCache.summaryText;
-  }
-  return formatClientFallbackGitHubContext(clientFallbackCtx);
-}
 
 exports.handler = async (event, context) => {
   // CORS Headers
@@ -409,38 +175,19 @@ exports.handler = async (event, context) => {
         content: String(item.content || '').slice(0, 600)
       }));
 
-    // Determine if we should enrich the prompt with live GitHub activity data
-    const needsGitHub = isGitHubRelatedQuery(userMessage, sanitizedHistory);
-    const githubPromise = needsGitHub
-      ? getGitHubKnowledge(body.githubContext)
-      : Promise.resolve(githubCache.summaryText || formatClientFallbackGitHubContext(body.githubContext));
-
-    // Dynamically retrieve the models available to this specific API key (concurrently with GitHub fetch if needed)
+    // Dynamically retrieve the models available to this specific API key
     let modelsToTry = [];
     let availableModelNames = [];
 
-    const [modelsResult, githubResult] = await Promise.allSettled([
-      (async () => {
-        const modelsRes = await fetch('https://api.groq.com/openai/v1/models', {
-          headers: {
-            'Authorization': `Bearer ${apiKey}`,
-            'Content-Type': 'application/json'
-          }
-        });
-        return modelsRes;
-      })(),
-      githubPromise
-    ]);
-
-    const githubKnowledge = githubResult.status === 'fulfilled' ? githubResult.value : null;
-    const systemPrompt = githubKnowledge
-      ? `${VIKASH_PROFILE_KNOWLEDGE}\n${githubKnowledge}`
-      : VIKASH_PROFILE_KNOWLEDGE;
-
     try {
-      const modelsRes = modelsResult.status === 'fulfilled' ? modelsResult.value : null;
+      const modelsRes = await fetch('https://api.groq.com/openai/v1/models', {
+        headers: {
+          'Authorization': `Bearer ${apiKey}`,
+          'Content-Type': 'application/json'
+        }
+      });
 
-      if (modelsRes && modelsRes.status === 401) {
+      if (modelsRes.status === 401) {
         return {
           statusCode: 200,
           headers,
@@ -450,7 +197,7 @@ exports.handler = async (event, context) => {
         };
       }
 
-      if (modelsRes && modelsRes.ok) {
+      if (modelsRes.ok) {
         const modelsData = await modelsRes.json();
         const list = Array.isArray(modelsData.data) ? modelsData.data : [];
         availableModelNames = list.map(m => m.id);
@@ -504,7 +251,7 @@ exports.handler = async (event, context) => {
         const groqPayload = {
           model,
           messages: [
-            { role: 'system', content: systemPrompt },
+            { role: 'system', content: VIKASH_PROFILE_KNOWLEDGE },
             ...sanitizedHistory,
             { role: 'user', content: userMessage.slice(0, 600) }
           ],

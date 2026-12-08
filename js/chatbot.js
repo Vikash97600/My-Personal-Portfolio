@@ -135,7 +135,7 @@
                                 <i class="fa-solid fa-robot"></i>
                             </div>
                             <div class="message-content">
-                                <p>Hi! I'm <strong>Vikash AI</strong>, powered by Groq. Ask me anything about Vikash's projects, GitHub repos &amp; contributions, technical skills, certifications, education, or resume!</p>
+                                <p>Hi! I'm <strong>Vikash AI</strong>, powered by Groq. Ask me anything about Vikash's projects, technical skills, certifications, education, or resume!</p>
                             </div>
                         </div>
 
@@ -143,7 +143,6 @@
                         <div id="chatChipsContainer" class="chat-chips-container">
                             <span class="chat-chips-title">Quick questions:</span>
                             <div class="chat-chips">
-                                <button type="button" class="chat-chip" data-question="How many repositories and contributions does Vikash have on GitHub?">GitHub Stats</button>
                                 <button type="button" class="chat-chip" data-question="Tell me about SHIFTLY">SHIFTLY</button>
                                 <button type="button" class="chat-chip" data-question="Tell me about Panchayat">Panchayat</button>
                                 <button type="button" class="chat-chip" data-question="What is your backend tech stack?">Backend Stack</button>
@@ -156,7 +155,7 @@
                     <!-- Input Form -->
                     <form id="chatForm" class="chat-form">
                         <div class="chat-input-wrapper">
-                            <input type="text" id="chatInput" class="chat-input" placeholder="Ask about projects, GitHub, skills, resume..." maxlength="500" autocomplete="off" required>
+                            <input type="text" id="chatInput" class="chat-input" placeholder="Ask about projects, skills, resume..." maxlength="500" autocomplete="off" required>
                             <button type="submit" id="chatSendBtn" class="chat-send-btn" aria-label="Send Message">
                                 <i class="fa-solid fa-paper-plane"></i>
                             </button>
@@ -389,69 +388,6 @@
     }
 
     /**
-     * Extract compact cached GitHub summary (from js/github.js localStorage cache)
-     * as an optional fallback context for the serverless assistant.
-     */
-    function getCachedGitHubContext() {
-        try {
-            const raw = localStorage.getItem('vikash_github_activity_v1');
-            if (!raw) return null;
-            const parsed = JSON.parse(raw);
-            const data = parsed && parsed.data;
-            if (!data || !data.stats) return null;
-
-            let contribMetrics = null;
-            const days = data.contributions && Array.isArray(data.contributions.contributions)
-                ? data.contributions.contributions
-                : null;
-
-            if (days && days.length > 0) {
-                let activeDays = 0;
-                let longestStreak = 0;
-                let running = 0;
-                for (let i = 0; i < days.length; i++) {
-                    const c = Number(days[i].count) || 0;
-                    if (c > 0) {
-                        activeDays++;
-                        running++;
-                        if (running > longestStreak) longestStreak = running;
-                    } else {
-                        running = 0;
-                    }
-                }
-                let currentStreak = 0;
-                let idx = days.length - 1;
-                if (idx >= 0 && (Number(days[idx].count) || 0) === 0) idx--;
-                while (idx >= 0 && (Number(days[idx].count) || 0) > 0) {
-                    currentStreak++;
-                    idx--;
-                }
-                const recent30Days = days.slice(-30).reduce((s, d) => s + (Number(d.count) || 0), 0);
-                contribMetrics = { activeDays, longestStreak, currentStreak, recent30Days };
-            }
-
-            return {
-                stats: data.stats,
-                contribMetrics,
-                languages: data.languages && Array.isArray(data.languages.items)
-                    ? data.languages.items.slice(0, 6).map(l => ({ name: l.name, pct: l.percentage }))
-                    : [],
-                repos: Array.isArray(data.featuredRepos)
-                    ? data.featuredRepos.slice(0, 6).map(r => ({
-                        name: r.name,
-                        lang: r.language,
-                        stars: r.stargazers_count,
-                        forks: r.forks_count,
-                        desc: r.description
-                    }))
-                    : []
-            };
-        } catch (e) {
-            return null;
-        }
-    }
-
-    /**
      * Send user message to Netlify backend
      */
     async function sendMessage(text) {
@@ -471,26 +407,20 @@
         // Show typing indicator
         showTypingIndicator();
 
-        const requestPayload = JSON.stringify({
-            message: text,
-            history: history.slice(-6),
-            githubContext: getCachedGitHubContext()
-        });
-
         try {
             let res;
             try {
                 res = await fetch(PRIMARY_API, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: requestPayload
+                    body: JSON.stringify({ message: text, history: history.slice(-6) })
                 });
             } catch (networkErr) {
                 // Try fallback function route
                 res = await fetch(FALLBACK_API, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: requestPayload
+                    body: JSON.stringify({ message: text, history: history.slice(-6) })
                 });
             }
 
@@ -568,13 +498,12 @@
                         <i class="fa-solid fa-robot"></i>
                     </div>
                     <div class="message-content">
-                        <p>Conversation reset. Ask me anything about Vikash's projects, GitHub repos &amp; contributions, technical skills, certifications, education, or resume!</p>
+                        <p>Conversation reset. Ask me anything about Vikash's projects, technical skills, certifications, education, or resume!</p>
                     </div>
                 </div>
                 <div id="chatChipsContainer" class="chat-chips-container">
                     <span class="chat-chips-title">Quick questions:</span>
                     <div class="chat-chips">
-                        <button type="button" class="chat-chip" data-question="How many repositories and contributions does Vikash have on GitHub?">GitHub Stats</button>
                         <button type="button" class="chat-chip" data-question="Tell me about SHIFTLY">SHIFTLY</button>
                         <button type="button" class="chat-chip" data-question="Tell me about Panchayat">Panchayat</button>
                         <button type="button" class="chat-chip" data-question="What is your backend tech stack?">Backend Stack</button>
