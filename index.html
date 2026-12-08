@@ -23,6 +23,7 @@
                 <div class="nav-links" id="navLinks">
                     <a href="#about" class="nav-item">About</a>
                     <a href="#work" class="nav-item">Work</a>
+                    <a href="#github" class="nav-item">GitHub</a>
                     <a href="#expertise" class="nav-item">Expertise</a>
                     <a href="#experience" class="nav-item">Experience</a>
                     <div class="nav-actions">
@@ -361,11 +362,89 @@
             </div>
         </section>
 
+        <!-- GitHub Activity Section -->
+        <section id="github" class="github-activity">
+            <div class="container">
+                <div class="section-header reveal-on-scroll">
+                    <span class="section-number">03 / GITHUB ACTIVITY</span>
+                    <h2 class="section-title">Code. Commit. Repeat.</h2>
+                    <p class="section-subtitle">A visual representation of my development journey, coding consistency,
+                        and open-source contributions.</p>
+                </div>
+
+                <!-- Dynamic Status / Rate-Limit / Cache Banner -->
+                <div id="ghStatusBanner" class="gh-status-banner" role="status" aria-live="polite" hidden></div>
+
+                <!-- A. GitHub Profile Header -->
+                <div id="ghProfileCard" class="gh-profile-card reveal-on-scroll stagger-1">
+                    <div class="gh-profile-skeleton">
+                        <div class="gh-skeleton gh-skeleton-avatar"></div>
+                        <div class="gh-skeleton-lines">
+                            <div class="gh-skeleton gh-skeleton-title"></div>
+                            <div class="gh-skeleton gh-skeleton-text"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- C. GitHub Statistics Cards -->
+                <div id="ghStatsGrid" class="gh-stats-grid reveal-on-scroll stagger-2"
+                    aria-label="GitHub profile statistics">
+                    <div class="gh-stat-card gh-skeleton-card"><div class="gh-skeleton gh-skeleton-stat"></div></div>
+                    <div class="gh-stat-card gh-skeleton-card"><div class="gh-skeleton gh-skeleton-stat"></div></div>
+                    <div class="gh-stat-card gh-skeleton-card"><div class="gh-skeleton gh-skeleton-stat"></div></div>
+                    <div class="gh-stat-card gh-skeleton-card"><div class="gh-skeleton gh-skeleton-stat"></div></div>
+                    <div class="gh-stat-card gh-skeleton-card"><div class="gh-skeleton gh-skeleton-stat"></div></div>
+                    <div class="gh-stat-card gh-skeleton-card"><div class="gh-skeleton gh-skeleton-stat"></div></div>
+                </div>
+
+                <!-- B & D. Contribution Calendar + Language Distribution -->
+                <div class="gh-analytics-stack">
+                    <!-- B. 12-Month Contribution Calendar -->
+                    <div id="ghCalendarCard" class="gh-panel-card gh-calendar-card reveal-on-scroll stagger-1">
+                        <div class="gh-panel-header">
+                            <div>
+                                <span class="gh-panel-eyebrow">CONTRIBUTION HEATMAP</span>
+                                <h3 class="gh-panel-title">Last 12 Months Activity</h3>
+                            </div>
+                        </div>
+                        <div class="gh-skeleton gh-skeleton-heatmap"></div>
+                    </div>
+
+                    <!-- D. Programming Language Distribution -->
+                    <div id="ghLanguagesCard" class="gh-panel-card gh-languages-card reveal-on-scroll stagger-2">
+                        <div class="gh-panel-header">
+                            <div>
+                                <span class="gh-panel-eyebrow">CODEBASE COMPOSITION</span>
+                                <h3 class="gh-panel-title">Language Distribution</h3>
+                            </div>
+                        </div>
+                        <div class="gh-skeleton gh-skeleton-langs"></div>
+                    </div>
+                </div>
+
+                <!-- E. Featured Public Repositories -->
+                <div class="gh-repos-wrapper reveal-on-scroll stagger-1">
+                    <div class="gh-subsection-head">
+                        <div>
+                            <span class="gh-panel-eyebrow">PUBLIC REPOSITORIES</span>
+                            <h3 class="gh-subsection-title">Featured Open-Source Work</h3>
+                        </div>
+                    </div>
+                    <div id="ghReposGrid" class="gh-repos-grid">
+                        <div class="gh-repo-card gh-skeleton-card"><div class="gh-skeleton gh-skeleton-repo"></div></div>
+                        <div class="gh-repo-card gh-skeleton-card"><div class="gh-skeleton gh-skeleton-repo"></div></div>
+                        <div class="gh-repo-card gh-skeleton-card"><div class="gh-skeleton gh-skeleton-repo"></div></div>
+                        <div class="gh-repo-card gh-skeleton-card"><div class="gh-skeleton gh-skeleton-repo"></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- Technical Expertise Section -->
         <section id="expertise" class="expertise">
             <div class="container">
                 <div class="section-header reveal-on-scroll">
-                    <span class="section-number">03 / TECHNICAL EXPERTISE</span>
+                    <span class="section-number">04 / TECHNICAL EXPERTISE</span>
                     <h2 class="section-title">Technical Capabilities.</h2>
                     <p class="section-subtitle">Categorized competencies across backend architecture, database systems,
                         and AI engineering.</p>
@@ -426,7 +505,7 @@
         <section id="experience" class="experience">
             <div class="container">
                 <div class="section-header reveal-on-scroll">
-                    <span class="section-number">04 / EXPERIENCE</span>
+                    <span class="section-number">05 / EXPERIENCE</span>
                     <h2 class="section-title">Experience</h2>
                     <p class="section-subtitle">Hands-on experience across backend development, API design, and system
                         building.</p>
@@ -456,7 +535,7 @@
         <section id="recognition" class="recognition">
             <div class="container">
                 <div class="section-header reveal-on-scroll">
-                    <span class="section-number">05 / RECOGNITION</span>
+                    <span class="section-number">06 / RECOGNITION</span>
                     <h2 class="section-title">Recognition</h2>
                     <p class="section-subtitle">Research, competitions, and work beyond coursework.</p>
                 </div>
@@ -541,7 +620,7 @@
         <section id="education" class="education">
             <div class="container">
                 <div class="section-header reveal-on-scroll">
-                    <span class="section-number">06 / EDUCATION</span>
+                    <span class="section-number">07 / EDUCATION</span>
                     <h2 class="section-title">Education</h2>
                 </div>
 
@@ -565,7 +644,7 @@
         <section id="certifications" class="certifications">
             <div class="container">
                 <div class="section-header reveal-on-scroll">
-                    <span class="section-number">07 / SELECTED CERTIFICATIONS</span>
+                    <span class="section-number">08 / SELECTED CERTIFICATIONS</span>
                     <h2 class="section-title">Verified Certifications</h2>
                 </div>
 
@@ -633,7 +712,7 @@
         <section id="contact" class="contact">
             <div class="container">
                 <div class="section-header reveal-on-scroll">
-                    <span class="section-number">08 / CONTACT</span>
+                    <span class="section-number">09 / CONTACT</span>
                 </div>
 
                 <div class="contact-wrapper reveal-on-scroll stagger-1">
@@ -708,6 +787,7 @@
                 <div class="footer-nav">
                     <a href="#about">About</a>
                     <a href="#work">Work</a>
+                    <a href="#github">GitHub</a>
                     <a href="#expertise">Expertise</a>
                     <a href="#experience">Experience</a>
                     <a href="#contact">Contact</a>
@@ -1023,6 +1103,7 @@
     </button>
 
     <script src="js/main.js"></script>
+    <script src="js/github.js"></script>
     <script src="js/chatbot.js"></script>
 </body>
 
