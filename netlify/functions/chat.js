@@ -31,13 +31,15 @@ Innovative Software Developer specializing in Python backend engineering, REST A
    - Institution: Tilak Maharashtra Vidyapeeth University
    - Duration: June 2022 - June 2025
    - Academic Score: CGPA 8.170 / 10
-3. Higher Secondary Certification (H.S.C.)
-   - Institution: Prakash Degree College of Commerce and Science
-   - Duration: June 2021 - June 2022
+3. Higher Secondary Certificate (H.S.C.)
+   - Institution: Prakash Junior College of Science and Commerce
+   - Board: Maharashtra State Board of Secondary and Higher Secondary Education, Pune
+   - Duration: 2021 - 2022
    - Academic Score: Percentage 64.50%
-4. Secondary School Certificat (S.S.C.)
+4. Secondary School Certificate (S.S.C.)
    - Institution: Cosmos High School
-   - Duration: June 2020 - June 2021
+   - Board: Maharashtra State Board of Secondary and Higher Secondary Education, Pune
+   - Duration: 2019 - 2020
    - Academic Score: Percentage 81.40%
 
 === TECHNICAL SKILLS ===

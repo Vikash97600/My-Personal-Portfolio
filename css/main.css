@@ -1324,23 +1324,81 @@ a {
 }
 
 /* Education Section */
+.education-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+@media (max-width: 767px) {
+    .education-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.education-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.education-card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.education-logo {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    overflow: hidden;
+    flex-shrink: 0;
+    padding: 4px;
+    border: 1px solid var(--border);
+    background: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.education-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.education-header-text {
+    min-width: 0;
+}
+
 .education-degree {
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     font-weight: 600;
     color: var(--text-primary);
-    margin-bottom: 8px;
+    margin-bottom: 6px;
+    line-height: 1.3;
 }
 
 .education-institution {
     font-size: 0.95rem;
     color: var(--text-secondary);
-    margin-bottom: 12px;
+    margin-bottom: 4px;
+    line-height: 1.45;
+}
+
+.education-board {
+    font-size: 0.825rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+    margin-bottom: 0;
 }
 
 .education-meta {
     font-family: var(--font-mono);
     font-size: 0.85rem;
-    color: var(--text-muted);
+    color: var(--accent-cyan);
 }
 
 /* Certifications Section */
