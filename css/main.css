@@ -76,6 +76,7 @@
 html {
     scroll-behavior: smooth;
     scroll-padding-top: var(--header-height);
+    overflow-x: clip;
     background-color: var(--background);
     color: var(--text-primary);
     font-family: var(--font-sans);
@@ -3804,7 +3805,174 @@ body.modal-open {
     }
 }
 
+/* ==========================================================================
+   Visual Refinement — consistent depth, restrained color, and clear feedback
+   ========================================================================== */
+:root {
+    --surface: #0B0E17;
+    --surface-elevated: #111624;
+    --border: rgba(255, 255, 255, 0.09);
+    --border-hover: rgba(167, 139, 250, 0.42);
+    --card-shadow: 0 18px 48px -20px rgba(0, 0, 0, 0.72);
+}
 
+[data-theme="light"] {
+    --surface: #FFFFFF;
+    --surface-elevated: #F7F8FC;
+    --border: rgba(15, 23, 42, 0.09);
+    --border-hover: rgba(124, 58, 237, 0.34);
+    --card-shadow: 0 18px 42px -24px rgba(15, 23, 42, 0.24);
+}
 
+.hero {
+    isolation: isolate;
+}
 
+.hero::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 12%;
+    right: 3%;
+    width: min(46vw, 620px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.12), rgba(34, 211, 238, 0.045) 42%, transparent 70%);
+    pointer-events: none;
+}
+
+.section-title {
+    position: relative;
+}
+
+.section-title::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -9px;
+    width: 48px;
+    height: 2px;
+    border-radius: var(--radius-full);
+    background: linear-gradient(90deg, var(--accent-purple), var(--accent-cyan));
+    opacity: 0.9;
+}
+
+.navbar.scrolled {
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.12);
+}
+
+.portrait-frame {
+    border-color: rgba(167, 139, 250, 0.3);
+    border-radius: 22px;
+    box-shadow: var(--card-shadow), 0 0 0 8px rgba(139, 92, 246, 0.035);
+}
+
+.portrait-frame img {
+    transition: filter 500ms var(--ease-editorial), transform 700ms var(--ease-editorial);
+}
+
+.portrait-frame:hover img {
+    transform: scale(1.035);
+}
+
+.featured-project,
+.project-card,
+.expertise-card,
+.education-card,
+.certification-card,
+.currently-building-card,
+.experience-card,
+.recognition-featured,
+.contact-form {
+    box-shadow: var(--card-shadow);
+}
+
+.featured-project:hover,
+.project-card:hover,
+.expertise-card:hover,
+.education-card:hover,
+.certification-card:hover,
+.currently-building-card:hover,
+.experience-card:hover,
+.recognition-featured:hover {
+    border-color: var(--border-hover);
+    box-shadow: 0 24px 56px -24px rgba(0, 0, 0, 0.68), 0 0 28px rgba(139, 92, 246, 0.08);
+}
+
+.project-card:focus-within,
+.featured-project:focus-within,
+.expertise-card:focus-within,
+.education-card:focus-within,
+.certification-card:focus-within {
+    border-color: var(--border-hover);
+}
+
+.featured-media-wrapper img,
+.project-media img,
+.gallery-item img {
+    transition: transform 700ms var(--ease-editorial), filter 500ms var(--ease-editorial);
+}
+
+.project-card:hover .project-media img,
+.featured-project:hover .featured-media-wrapper img,
+.gallery-item:hover img {
+    transform: scale(1.035);
+}
+
+.gallery-item {
+    transition: transform 300ms var(--ease-editorial), border-color 300ms ease, box-shadow 300ms ease;
+}
+
+.gallery-item:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-hover);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.24);
+}
+
+.feature-tag-item:hover,
+.pill:hover {
+    border-color: var(--border-hover);
+}
+
+.form-group input:hover,
+.form-group textarea:hover {
+    border-color: var(--border-hover);
+}
+
+[data-theme="light"] .hero::before {
+    background: radial-gradient(circle, rgba(124, 58, 237, 0.1), rgba(2, 132, 199, 0.04) 42%, transparent 70%);
+}
+
+[data-theme="light"] .featured-project:hover,
+[data-theme="light"] .project-card:hover,
+[data-theme="light"] .expertise-card:hover,
+[data-theme="light"] .education-card:hover,
+[data-theme="light"] .certification-card:hover,
+[data-theme="light"] .currently-building-card:hover,
+[data-theme="light"] .experience-card:hover,
+[data-theme="light"] .recognition-featured:hover {
+    box-shadow: 0 22px 48px -24px rgba(15, 23, 42, 0.24), 0 0 24px rgba(124, 58, 237, 0.06);
+}
+
+@media (max-width: 680px) {
+    .hero::before {
+        top: 7%;
+        right: -24%;
+        width: 90vw;
+    }
+
+    .section-title::after {
+        bottom: -7px;
+        width: 40px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .portrait-frame:hover img,
+    .project-card:hover .project-media img,
+    .featured-project:hover .featured-media-wrapper img,
+    .gallery-item:hover {
+        transform: none;
+    }
+}
 
