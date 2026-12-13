@@ -1,226 +1,93 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Blog Generator Case Study | Vikash R. Chaurasiya</title>
-    <meta name="description" content="Detailed engineering case study for AI Blog Generator — YouTube-to-Blog AI Content Pipeline.">
-
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Blog Generator | Vikash R. Chaurasiya</title>
+    <meta name="description" content="From YouTube video to editable article. I built a Django workflow that turns a video link into a structured draft. Authors can review articles in their dashboard, translate them, listen to them or export them as PDFs.">
+    <meta property="og:title" content="AI Blog Generator | Vikash R. Chaurasiya">
+    <meta property="og:description" content="From YouTube video to editable article">
+    <link rel="icon" href="../assets/v.svg" type="image/svg+xml">
+    <meta property="og:image" content="https://vikash-personal-portfolio.netlify.app/assets/social.png">
+    <meta property="og:image:alt" content="Vikash R. Chaurasiya, Python Backend Developer">
+    <meta name="twitter:card" content="summary_large_image">
+    <script>try { if (localStorage.getItem('theme_preference') === 'light') document.documentElement.dataset.theme = 'light' } catch {}</script>
     <link rel="stylesheet" href="../css/main.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
-
 <body>
-
-    <!-- Header Navigation -->
-    <header>
-        <nav class="navbar scrolled">
-            <div class="container">
-                <a href="../index.html#home" class="logo">VIKASH<span class="logo-dot">.</span></a>
-                <div class="nav-actions">
-                    <a href="../index.html#work" class="back-link"><i class="fas fa-arrow-left"></i> BACK TO WORK</a>
-                    <button class="theme-toggle-btn" id="themeToggle" aria-label="Toggle Theme" data-tooltip="Switch Theme">
-                        <div class="orb-icon-wrapper">
-                            <i class="fa-solid fa-sun sun-icon"></i>
-                            <i class="fa-solid fa-moon moon-icon"></i>
-                        </div>
-                    </button>
-                </div>
-            </div>
-        </nav>
-    </header>
-
-    <main>
-        <!-- Case Study Hero -->
-        <section class="case-study-hero">
-            <div class="container">
-                <a href="../index.html#work" class="back-link"><i class="fas fa-arrow-left"></i> BACK TO SELECTED WORK</a>
-                <span class="section-number">CASE STUDY // SECONDARY PROJECT</span>
-                <h1 class="case-study-title">AI Blog Generator</h1>
-                <p class="case-study-subtitle">YouTube-to-Blog AI Content Pipeline</p>
-
-                <div class="project-tech-tags" style="margin-bottom: 24px;">
-                    <span class="pill">Python</span>
-                    <span class="pill">Django</span>
-                    <span class="pill">yt-dlp</span>
-                    <span class="pill">AssemblyAI</span>
-                    <span class="pill">OpenRouter LLM</span>
-                </div>
-
-                <div class="project-links">
-                    <a href="https://github.com/Vikash97600/AI-BLOG-GENERATOR-USING-YOUTUBE-VIDEOS" target="_blank" rel="noopener" class="btn primary">GITHUB REPOSITORY <span class="arrow">→</span></a>
-                </div>
-
-                <div class="featured-media-wrapper" style="margin-top: 40px;">
-                    <img src="../assets/images/ai_blog.jpg" alt="AI Blog Generator Screenshot">
-                </div>
-            </div>
-        </section>
-
-        <!-- Overview Section -->
-        <section class="case-study-section reveal-on-scroll">
-            <div class="container">
-                <span class="case-study-section-number">01 / OVERVIEW</span>
-                <h2 class="case-study-section-title">Problem & Solution</h2>
-
-                <div class="about-body">
-                    <h3 style="color: var(--text-primary); margin-bottom: 12px; font-weight: 600;">The Problem</h3>
-                    <p style="margin-bottom: 24px;">
-                        Repurposing long-form video content into written publications requires tedious manual transcription, formatting, translation, and summary synthesis.
-                    </p>
-
-                    <h3 style="color: var(--text-primary); margin-bottom: 12px; font-weight: 600;">The Solution</h3>
-                    <p>
-                        AI Blog Generator is an automated Django pipeline that takes any public YouTube URL, extracts audio streams via `yt-dlp`, processes high-accuracy transcription through AssemblyAI, and uses OpenRouter LLM APIs to generate structured, formatted articles with multi-language translation, TTS audio generation, and PDF exports.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Features Section -->
-        <section class="case-study-section reveal-on-scroll">
-            <div class="container">
-                <span class="case-study-section-number">02 / FEATURES</span>
-                <h2 class="case-study-section-title">Pipeline Features</h2>
-
-                <div class="expertise-grid">
-                    <div class="expertise-card">
-                        <h3 class="expertise-category-title"><i class="fas fa-video"></i> Video Stream Extraction</h3>
-                        <p class="project-desc">Leverages `yt-dlp` to extract clean audio payloads from YouTube videos efficiently without downloading full video streams.</p>
-                    </div>
-
-                    <div class="expertise-card">
-                        <h3 class="expertise-category-title"><i class="fas fa-microphone"></i> Speech-to-Text Processing</h3>
-                        <p class="project-desc">Integrates AssemblyAI APIs for automated speaker identification and timestamped transcript generation.</p>
-                    </div>
-
-                    <div class="expertise-card">
-                        <h3 class="expertise-category-title"><i class="fas fa-brain"></i> LLM Article Synthesis</h3>
-                        <p class="project-desc">Prompt-engineered LLM workflows synthesizing raw transcripts into key takeaways, structured headings, and formatted markdown blogs.</p>
-                    </div>
-
-                    <div class="expertise-card">
-                        <h3 class="expertise-category-title"><i class="fas fa-language"></i> Multi-Language Translation</h3>
-                        <p class="project-desc">Translates generated articles into Hindi, Marathi, and regional languages with text-to-speech audio playback.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Architecture Section -->
-        <section class="case-study-section reveal-on-scroll">
-            <div class="container">
-                <span class="case-study-section-number">03 / ARCHITECTURE</span>
-                <h2 class="case-study-section-title">Processing Pipeline</h2>
-
-                <div class="architecture-box">
-YouTube URL  -->  yt-dlp Audio Extraction  -->  AssemblyAI Transcription Engine
-                                                              |
-                                                              v
-PDF Export  <--  Text-To-Speech  <--  Translation  <--  OpenRouter LLM Synthesis
-                </div>
-            </div>
-        </section>
-
-        <!-- Technology Section -->
-        <section class="case-study-section reveal-on-scroll">
-            <div class="container">
-                <span class="case-study-section-number">04 / TECHNOLOGY</span>
-                <h2 class="case-study-section-title">Technology Stack</h2>
-
-                <div class="expertise-grid">
-                    <div class="expertise-card">
-                        <h3 class="expertise-category-title">Backend Core</h3>
-                        <div class="expertise-pills">
-                            <span class="pill">Python</span>
-                            <span class="pill">Django</span>
-                            <span class="pill">yt-dlp</span>
-                        </div>
-                    </div>
-
-                    <div class="expertise-card">
-                        <h3 class="expertise-category-title">AI & Speech Services</h3>
-                        <div class="expertise-pills">
-                            <span class="pill">AssemblyAI</span>
-                            <span class="pill">OpenRouter API</span>
-                            <span class="pill">TTS Engines</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Engineering Decisions -->
-        <section class="case-study-section reveal-on-scroll">
-            <div class="container">
-                <span class="case-study-section-number">05 / ENGINEERING DECISIONS</span>
-                <h2 class="case-study-section-title">Technical Decisions & Trade-Offs</h2>
-
-                <ul class="experience-bullets" style="max-width: 800px;">
-                    <li>
-                        <strong>Audio-Only Stream Extraction (`yt-dlp`):</strong> Isolated and downloaded audio-only streams instead of full video containers, reducing network bandwidth utilization and extraction latency by over 80%.
-                    </li>
-                    <li>
-                        <strong>Asynchronous Transcription Polling with Backoff:</strong> Implemented non-blocking background polling with exponential backoff for AssemblyAI jobs to prevent HTTP timeout errors on long-duration multi-speaker media.
-                    </li>
-                    <li>
-                        <strong>Prompt-Engineered Article Formatting:</strong> Structured LLM system instructions with explicit JSON & Markdown schemas to guarantee clean headings, key takeaways, and accurate regional translation across Hindi and Marathi.
-                    </li>
-                </ul>
-            </div>
-        </section>
-
-        <!-- Outcome & Metrics Section -->
-        <section class="case-study-section reveal-on-scroll">
-            <div class="container">
-                <span class="case-study-section-number">06 / OUTCOME & METRICS</span>
-                <h2 class="case-study-section-title">Measurable Impact</h2>
-
-                <div class="expertise-grid">
-                    <div class="expertise-card">
-                        <h3 class="expertise-category-title"><i class="fas fa-stopwatch"></i> 90% Time Reduction</h3>
-                        <p class="project-desc">Cut manual video transcription, article formatting, and translation workflow from hours of manual writing down to under 2 minutes.</p>
-                    </div>
-
-                    <div class="expertise-card">
-                        <h3 class="expertise-category-title"><i class="fas fa-bullseye"></i> 80%+ Transcription Accuracy</h3>
-                        <p class="project-desc">Consistently captures complex technical terminology, multilingual pronunciations, and varied speaker cadences with high fidelity.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Links Section -->
-        <section class="case-study-section reveal-on-scroll">
-            <div class="container">
-                <span class="case-study-section-number">07 / LINKS</span>
-                <h2 class="case-study-section-title">Repository Links</h2>
-
-                <div class="project-links">
-                    <a href="https://github.com/Vikash97600/AI-BLOG-GENERATOR-USING-YOUTUBE-VIDEOS" target="_blank" rel="noopener" class="btn primary">View GitHub Repository <span class="arrow">→</span></a>
-                    <a href="../index.html#work" class="btn outline">Return to Portfolio <span class="arrow">→</span></a>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="footer">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="navbar" aria-label="Main">
+    <div class="container">
+        <a href="../index.html" class="logo">Vikash<span>.</span></a>
+        <a href="../index.html#work" class="back-link">← All projects</a>
+        <button id="themeToggle" class="square" aria-label="Switch theme"><svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0 M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg><svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A9 9 0 0 1 10 4a9 9 0 1 0 10 10Z"/></svg></button>
+    </div>
+</nav>
+<main id="main">
+    <section class="case-study-hero">
         <div class="container">
-            <div class="footer-bottom">
-                <p>&copy; 2026 Vikash R. Chaurasiya. All rights reserved.</p>
-                <div class="footer-nav">
-                    <a href="../index.html#work">Back to Work</a>
-                    <a href="https://github.com/Vikash97600" target="_blank" rel="noopener">GitHub</a>
-                    <a href="https://wa.me/919372483191?text=Hi%20Vikash,%20I%20saw%20your%20AI%20Blog%20Generator%20case%20study%20and%20would%20like%20to%20connect." target="_blank" rel="noopener">WhatsApp</a>
-                </div>
+            <span class="section-number">Case study / 04</span>
+            <h1 class="case-study-title">AI Blog Generator</h1>
+            <p class="case-study-subtitle">From YouTube video to editable article</p>
+            <div class="project-tech-tags">
+                <span class="pill">Python</span>
+                <span class="pill">Django</span>
+                <span class="pill">SQLite</span>
+                <span class="pill">AssemblyAI</span>
+                <span class="pill">OpenRouter</span>
             </div>
+            <div class="project-links">
+                <a href="https://github.com/Vikash97600/AI-BLOG-GENERATOR-USING-YOUTUBE-VIDEOS" class="btn primary">View on GitHub ↗</a>
+
+            </div>
+            <div class="featured-media-wrapper">
+            <a href="../assets/web/ai_blog-1500.webp" aria-label="Enlarge AI Blog Generator dashboard"><img src="../assets/web/ai_blog-1500.webp" srcset="../assets/web/ai_blog-720.webp 720w, ../assets/web/ai_blog-1500.webp 1024w" sizes="(max-width: 1160px) 90vw, 1040px" alt="AI Blog Generator dashboard" width="1024" height="495" fetchpriority="high" decoding="async"></a>
         </div>
-    </footer>
+        </div>
+    </section>
+    <section class="case-study-section container split">
+        <h2>What I built</h2>
+        <div class="about-body">
+            <p>Turning a long video into a written article involves transcribing speech, finding the main ideas and organizing them for readers. Doing each step in a separate tool makes revisions awkward.</p>
+            <p>I built a Django workflow that turns a video link into a structured draft. Authors can review articles in their dashboard, translate them, listen to them or export them as PDFs.</p>
+        </div>
+    </section>
+    <section class="case-study-section container">
+        <h2>Processing pipeline</h2>
+        <ol class="flow">
+            <li><strong>Extract audio</strong>The application uses yt-dlp to select the audio stream for the supplied video.</li>
+            <li><strong>Transcribe</strong>AssemblyAI processes the speech. The application checks the transcription job until the text is ready.</li>
+            <li><strong>Draft and share</strong>A model accessed through OpenRouter organizes the transcript into sections and takeaways for review.</li>
+        </ol>
 
-    <script src="../js/main.js"></script>
-    <script src="../js/chatbot.js"></script>
+    </section>
+    <section class="case-study-section container">
+        <h2>Engineering decisions</h2>
+        <div class="pair">
+            <article class="expertise-card">
+                <h3 class="expertise-category-title">Audio-only extraction</h3>
+                <p>I skipped the video stream to reduce transfer size. This means the article can miss information shown only on screen.</p>
+            </article>
+            <article class="expertise-card">
+                <h3 class="expertise-category-title">Long-running jobs</h3>
+                <p>I spaced out status checks with exponential backoff while waiting for the transcript. This reduces repeated requests at the cost of a possible delay before the draft appears.</p>
+            </article>
+            <article class="expertise-card">
+                <h3 class="expertise-category-title">Translation</h3>
+                <p>I added Hindi and Marathi translations. Technical terms and names still need editorial review before publication.</p>
+            </article>
+            <article class="expertise-card">
+                <h3 class="expertise-category-title">Reading and sharing</h3>
+                <p>I added text-to-speech playback, PDF export and QR and WhatsApp sharing so readers can use the draft outside the dashboard.</p>
+            </article>
+        </div>
+    </section>
+</main>
+<footer class="container footer-bottom">
+    <a href="../index.html#contact">Contact Vikash ↗</a>
+    <a href="panchayat.html">Next project · Panchayat →</a>
+</footer>
+<script src="../js/main.js"></script>
+<script src="../js/chatbot.js"></script>
 </body>
-
 </html>

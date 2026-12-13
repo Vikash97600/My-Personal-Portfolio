@@ -1,1078 +1,275 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Vikash R. Chaurasiya | Python Backend Developer</title>
-    <meta name="description"
-        content="Python Backend Developer specializing in web systems, REST APIs, databases, and AI-powered applications.">
-
+    <meta name="description" content="Explore Vikash Chaurasiya’s Python and Django projects, experience and research in Mumbai, India.">
+    <meta property="og:title" content="Vikash R. Chaurasiya | Python Backend Developer">
+    <meta property="og:description" content="Django applications, REST APIs and applied AI. Browse projects, experience and the recruiter brief.">
+    <meta property="og:type" content="profile">
+    <meta property="og:url" content="https://vikash-personal-portfolio.netlify.app/">
+    <link rel="icon" href="assets/v.svg" type="image/svg+xml">
+    <meta property="og:image" content="https://vikash-personal-portfolio.netlify.app/assets/social.png">
+    <meta property="og:image:alt" content="Vikash R. Chaurasiya, Python Backend Developer">
+    <meta name="twitter:card" content="summary_large_image">
+    <script>try { if (localStorage.getItem('theme_preference') === 'light') document.documentElement.dataset.theme = 'light' } catch {}</script>
     <link rel="stylesheet" href="css/main.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
-
 <body>
-
-    <!-- Sticky Navigation Header -->
-    <header>
-        <nav class="navbar" id="navbar">
-            <div class="container">
-                <a href="#home" class="logo">VIKASH<span class="logo-dot">.</span></a>
-
-                <div class="nav-links" id="navLinks">
-                    <a href="#about" class="nav-item">About</a>
-                    <a href="#work" class="nav-item">Work</a>
-                    <a href="#expertise" class="nav-item">Expertise</a>
-                    <a href="#experience" class="nav-item">Experience</a>
-                    <div class="nav-actions">
-                        <button class="btn-recruiter-digest" id="recruiterDigestNavBtn"
-                            title="60-Second Recruiter Digest">
-                            <span class="zap-icon">⚡</span> <span>Recruiter Digest</span>
-                        </button>
-                        <a href="Vikash resume.pdf" target="_blank" class="btn outline small">Resume</a>
-                        <a href="#contact" class="btn primary small">Contact</a>
-                        <button class="theme-toggle-btn" id="themeToggle" aria-label="Toggle Theme"
-                            data-tooltip="Switch Theme">
-                            <div class="orb-icon-wrapper">
-                                <i class="fa-solid fa-sun sun-icon"></i>
-                                <i class="fa-solid fa-moon moon-icon"></i>
-                            </div>
-                        </button>
-                    </div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="navbar">
+    <nav class="container" aria-label="Main">
+        <a class="logo" href="#home">Vikash<span>.</span></a>
+        <div id="links">
+            <a href="#work">Work</a>
+            <a href="#experience">Experience</a>
+            <a href="#about">About</a>
+            <a href="#contact" class="mobile">Contact</a>
+        </div>
+        <button class="brief-trigger" aria-label="Recruiter brief" aria-haspopup="dialog"><svg class="icon brief" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8v4H8z M7 5H4v16h16V5h-3 M8 12h8 M8 16h5"/></svg><span class="desktop">Recruiter </span>brief</button>
+        <a class="btn primary desktop" href="#contact">Contact ↗</a>
+        <button id="themeToggle" class="square" aria-label="Switch theme"><svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0 M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg><svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A9 9 0 0 1 10 4a9 9 0 1 0 10 10Z"/></svg></button>
+        <button class="square mobile" id="menu" aria-label="Navigation" aria-controls="links" aria-expanded="false"><svg class="icon menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+    </nav>
+</header>
+<main id="main">
+    <section id="home">
+        <div class="container hero">
+            <div>
+                <span class="availability">Available for opportunities</span>
+                <p class="intro">Hi, I’m <strong>Vikash R. Chaurasiya</strong></p>
+                <h1>Python Backend<br><span>Developer.</span></h1>
+                <p class="lead">I build Django applications, REST APIs and AI tools for everyday tasks, from managing visitor passes to finding local jobs.</p>
+                <p class="location"><svg class="icon pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0 M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg> Mumbai, India <span>·</span> MCA ’27 <span>·</span> Open to relocation</p>
+                <div class="actions">
+                    <a class="btn primary" href="#work">View projects <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+                    <a class="btn" href="Vikash-Chaurasiya-Resume.pdf" download>Resume <svg class="icon down" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
                 </div>
-
-                <div class="nav-mobile-controls">
-                    <button class="btn-recruiter-mobile-quick" id="recruiterDigestMobileQuickBtn"
-                        aria-label="Open 60-Second Recruiter Digest">
-                        <span class="zap-icon">⚡</span> <span>Digest</span>
-                    </button>
-                    <button class="hamburger" id="hamburger" aria-label="Toggle Navigation Menu">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </button>
-                </div>
+                <div class="social"><a href="https://github.com/Vikash97600">GitHub ↗</a><a href="https://www.linkedin.com/in/vikash97600/">LinkedIn ↗</a></div>
             </div>
-        </nav>
-    </header>
-
-    <!-- Main Content Container -->
-    <main>
-        <!-- Hero Section -->
-        <section id="home" class="hero">
-            <div class="container">
-                <div class="hero-grid">
-                    <div class="hero-content">
-                        <div class="hero-status-row hero-animate-status">
-                            <div class="hero-status">
-                                <span class="status-dot"></span>
-                                <span>AVAILABLE FOR PYTHON / BACKEND OPPORTUNITIES</span>
-                            </div>
-
-                        </div>
-
-                        <h1 class="hero-title hero-animate-title">
-                            Python Backend<br>Developer.
-                        </h1>
-
-                        <p class="hero-subhead hero-animate-subhead">
-                            Building web systems, APIs, and AI-powered products.
-                        </p>
-
-                        <p class="hero-desc hero-animate-subhead">
-                            I build practical software from complex requirements, with a focus on backend engineering,
-                            databases, REST APIs, and AI integrations.
-                        </p>
-
-                        <div class="hero-tech-line hero-animate-tech">
-                            Django · REST APIs · SQL · AI
-                        </div>
-
-                        <div class="hero-actions hero-animate-actions">
-
-                            <a href="#work" class="btn primary">VIEW SELECTED WORK <span class="arrow">→</span></a>
-                            <a href="https://github.com/Vikash97600" target="_blank" rel="noopener"
-                                class="btn secondary">GITHUB <span class="arrow">→</span></a>
-                            <a href="Vikash resume.pdf" target="_blank" class="btn outline arrow-down">RESUME <span
-                                    class="arrow">↓</span></a>
-                        </div>
-                    </div>
-
-                    <div class="hero-image-container">
-                        <div class="portrait-frame hero-animate-portrait">
-                            <img src="assets/images/profile_placeholder.png"
-                                alt="Vikash R. Chaurasiya - Python Backend Developer Portrait">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- About Section -->
-        <section id="about" class="about">
-            <div class="container">
-                <div class="section-header reveal-on-scroll">
-                    <span class="section-number">01 / ABOUT</span>
-                    <h2 class="section-title">Engineering Mindset.</h2>
-                </div>
-
-                <h2 class="about-statement reveal-on-scroll stagger-1">
-                    I build software where backend engineering meets practical AI.
-                </h2>
-
-                <div class="about-body reveal-on-scroll stagger-2">
-                    <p>
-                        I build backend systems and AI-integrated web platforms — mostly Django, REST APIs, and
-                        relational databases, with LLM services wired in where they solve a real workflow problem rather
-                        than as a feature to list. Recent work has focused on role-based access control and structured
-                        LLM output for production reliability. Currently exploring LangChain and LangGraph for complex
-                        retrieval-augmented (RAG) workflows.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Selected Work Section -->
-        <section id="work" class="projects">
-            <div class="container">
-                <div class="section-header reveal-on-scroll">
-                    <span class="section-number">02 / SELECTED WORK</span>
-                    <h2 class="section-title">Systems I've built.</h2>
-                    <p class="section-subtitle">A selection of web applications, backend systems, and AI-powered
-                        workflows built around real-world problems.</p>
-                </div>
-
-                <!-- Project Category Filter Bar -->
-                <div class="filter-bar reveal-on-scroll stagger-1">
-                    <button class="filter-btn active" data-filter="all">ALL</button>
-                    <button class="filter-btn" data-filter="backend">BACKEND</button>
-                    <button class="filter-btn" data-filter="ai">AI</button>
-                    <button class="filter-btn" data-filter="full-stack">FULL-STACK</button>
-                </div>
-
-                <!-- Featured Primary Project: Panchayat -->
-                <article class="featured-project reveal-on-scroll stagger-2" data-category="backend ai full-stack">
-                    <span class="featured-tag">01 / FEATURED WORK</span>
-                    <h3 class="featured-title">PANCHAYAT</h3>
-                    <p class="featured-subtitle">AI-Powered Housing Society Management Platform</p>
-
-                    <div class="featured-media-wrapper">
-                        <img src="assets/images/panchayat.png"
-                            alt="Panchayat Housing Management System Dashboard Interface">
-                    </div>
-
-                    <div class="featured-tech-line">Django · MySQL · AI · REST APIs</div>
-
-                    <p class="featured-desc">
-                        A role-based Django platform automating complaint triage, visitor gatepasses, and bylaw lookups
-                        for housing societies, with LLM output constrained to structured JSON to keep automated
-                        classification production-safe.
-                    </p>
-
-                    <div class="feature-tags-list">
-                        <span class="feature-tag-item">AI Complaint Processing</span>
-                        <span class="feature-tag-item">Bylaw Assistant</span>
-                        <span class="feature-tag-item">Role-Based Access</span>
-                        <span class="feature-tag-item">Visitor Management</span>
-                        <span class="feature-tag-item">Emergency Workflows</span>
-                    </div>
-
-                    <div class="project-links">
-                        <a href="projects/panchayat.html" class="btn primary">VIEW CASE STUDY <span
-                                class="arrow">→</span></a>
-                        <a href="https://github.com/Vikash97600/Panchayat-housing-society" target="_blank"
-                            rel="noopener" class="btn secondary">GITHUB <span class="arrow">→</span></a>
-                    </div>
-                </article>
-
-                <!-- Secondary Projects Grid -->
-                <div class="projects-grid">
-                    <!-- AI Blog Generator -->
-                    <article class="project-card reveal-on-scroll stagger-1" data-category="backend ai">
-                        <div class="project-media">
-                            <img src="assets/images/ai_blog.jpg" alt="AI Blog Generator Pipeline Interface"
-                                loading="lazy">
-                        </div>
-                        <div class="project-content">
-                            <div>
-                                <h3 class="project-title">AI Blog Generator</h3>
-                                <p class="project-subtitle">YouTube-to-Blog AI Content Pipeline</p>
-                                <div class="featured-tech-line">Django · yt-dlp · AssemblyAI · LLM APIs</div>
-                                <p class="project-desc">
-                                    A Django pipeline that pulls audio-only streams via yt-dlp, transcribes with
-                                    AssemblyAI, and uses prompt-engineered LLM calls to synthesize structured,
-                                    translatable blog posts with TTS playback.
-                                </p>
-                                <div class="feature-tags-list">
-                                    <span class="feature-tag-item">Audio Stream Parsing</span>
-                                    <span class="feature-tag-item">Speech-to-Text</span>
-                                    <span class="feature-tag-item">Structured LLM</span>
-                                    <span class="feature-tag-item">Translation</span>
-                                    <span class="feature-tag-item">TTS</span>
-                                </div>
-                            </div>
-                            <div class="project-links">
-                                <a href="projects/ai-blog-generator.html" class="btn primary small">CASE STUDY <span
-                                        class="arrow">→</span></a>
-                                <a href="https://github.com/Vikash97600/AI-BLOG-GENERATOR-USING-YOUTUBE-VIDEOS"
-                                    target="_blank" rel="noopener" class="btn outline small">GITHUB <span
-                                        class="arrow">→</span></a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- LockVault -->
-                    <article class="project-card reveal-on-scroll stagger-1" data-category="full-stack">
-                        <div class="project-media">
-                            <img src="assets/images/lockvault-project.png" alt="LockVault Zero-Knowledge Password Vault"
-                                loading="lazy">
-                        </div>
-                        <div class="project-content">
-                            <div>
-                                <h3 class="project-title">LockVault</h3>
-                                <p class="project-subtitle">Zero-Knowledge Client-Side Password Manager</p>
-                                <div class="featured-tech-line">Web Crypto API · AES-256-GCM · PBKDF2 · WebAuthn</div>
-                                <p class="project-desc">
-                                    Client-side zero-knowledge password vault leveraging Web Crypto API with AES-256-GCM
-                                    encryption, PBKDF2 (100,000 iterations), WebAuthn biometric unlock, and local
-                                    IndexedDB storage.
-                                </p>
-                                <div class="feature-tags-list">
-                                    <span class="feature-tag-item">AES-256-GCM</span>
-                                    <span class="feature-tag-item">PBKDF2 (100k)</span>
-                                    <span class="feature-tag-item">WebAuthn</span>
-                                    <span class="feature-tag-item">Zero Knowledge</span>
-                                </div>
-                            </div>
-                            <div class="project-links">
-                                <a href="projects/lockvault.html" class="btn primary small">CASE STUDY <span
-                                        class="arrow">→</span></a>
-                                <a href="https://lock-vault-phi.vercel.app/" target="_blank" rel="noopener"
-                                    class="btn secondary small">LIVE DEMO <span class="arrow">→</span></a>
-                                <a href="https://github.com/Vikash97600/LockVault" target="_blank" rel="noopener"
-                                    class="btn outline small">GITHUB <span class="arrow">→</span></a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- SHIFTLY -->
-                    <article class="project-card reveal-on-scroll stagger-2" data-category="backend full-stack">
-                        <div class="project-media">
-                            <img src="assets/images/shiftly.png"
-                                alt="SHIFTLY Part-Time Job Marketplace Platform Dashboard" loading="lazy">
-                        </div>
-                        <div class="project-content">
-                            <div>
-                                <h3 class="project-title">SHIFTLY</h3>
-                                <p class="project-subtitle">Location-Based, Swipe-to-Hire Part-Time Job Marketplace</p>
-                                <div class="featured-tech-line">HTML5 · CSS3 · JavaScript · Bootstrap 5 · Python ·
-                                    Django · MySQL</div>
-                                <p class="project-desc">
-                                    Built a location-aware, swipe-based job marketplace connecting college students with
-                                    businesses offering flexible shifts. Features include radius-based job matching,
-                                    role-based access, business verification workflows, and a reputation system designed
-                                    to improve trust between students and employers.
-                                </p>
-                                <div class="feature-tags-list">
-                                    <span class="feature-tag-item">Location-Based Job Matching</span>
-                                    <span class="feature-tag-item">Swipe-to-Hire Discovery</span>
-                                    <span class="feature-tag-item">Business Verification</span>
-                                    <span class="feature-tag-item">Role-Based Access Control</span>
-                                    <span class="feature-tag-item">Reputation Scoring</span>
-                                </div>
-                            </div>
-                            <div class="project-links">
-                                <a href="projects/shiftly.html" class="btn primary small">CASE STUDY <span
-                                        class="arrow">→</span></a>
-                                <a href="https://github.com/Vikash97600/SHIFTLY" target="_blank" rel="noopener"
-                                    class="btn outline small">GITHUB <span class="arrow">→</span></a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- ERMS -->
-                    <article class="project-card reveal-on-scroll stagger-2" data-category="backend">
-                        <div class="project-media">
-                            <img src="assets/images/erms.png" alt="Employee Record Management System Portal"
-                                loading="lazy">
-                        </div>
-                        <div class="project-content">
-                            <div>
-                                <h3 class="project-title">ERMS</h3>
-                                <p class="project-subtitle">Employee Record Management System</p>
-                                <div class="featured-tech-line">Python · Django · MySQL · Authentication</div>
-                                <p class="project-desc">
-                                    Enterprise web portal managing employee records, attendance, department allocations,
-                                    role-based permission matrices, and confidential data isolation.
-                                </p>
-                                <div class="feature-tags-list">
-                                    <span class="feature-tag-item">Role Matrix</span>
-                                    <span class="feature-tag-item">Django ORM</span>
-                                    <span class="feature-tag-item">MySQL</span>
-                                    <span class="feature-tag-item">Data Security</span>
-                                </div>
-                            </div>
-                            <div class="project-links">
-                                <a href="https://github.com/Vikash97600/Employee-Record-Management-System"
-                                    target="_blank" rel="noopener" class="btn outline small">GITHUB <span
-                                        class="arrow">→</span></a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Banking Management System -->
-                    <article class="project-card reveal-on-scroll stagger-1" data-category="backend">
-                        <div class="project-media">
-                            <img src="assets/images/bank_logo.png" alt="Banking System Core Engine Architecture"
-                                loading="lazy">
-                        </div>
-                        <div class="project-content">
-                            <div>
-                                <div class="project-status-pill" style="margin-bottom: 8px;">
-                                    <span class="status-dot"></span> DESKTOP APPLICATION
-                                </div>
-                                <h3 class="project-title">Banking Management System</h3>
-                                <p class="project-subtitle">DSA Algorithmic Core Engine</p>
-                                <div class="featured-tech-line">Java · Swing · Data Structures & Algorithms</div>
-                                <p class="project-desc">
-                                    Desktop system automating account creation, transaction authentication, FIFO
-                                    chequebook processing, and historical ledger management built using core DSA
-                                    principles.
-                                </p>
-                                <div class="feature-tags-list">
-                                    <span class="feature-tag-item">FIFO Queues</span>
-                                    <span class="feature-tag-item">Algorithm Engine</span>
-                                    <span class="feature-tag-item">Swing GUI</span>
-                                    <span class="feature-tag-item">Ledger Management</span>
-                                </div>
-                            </div>
-                            <div class="project-links">
-                                <a href="https://github.com/user-attachments/assets/5437ea5d-3c53-4765-b08e-eafc667bee87"
-                                    target="_blank" rel="noopener" class="btn secondary small">DEMO VIDEO <span
-                                        class="arrow">→</span></a>
-                                <a href="https://github.com/Vikash97600/Banking-System-DSA-Concept-" target="_blank"
-                                    rel="noopener" class="btn outline small">GITHUB <span class="arrow">→</span></a>
-                            </div>
-                        </div>
-                    </article>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- Technical Expertise Section -->
-        <section id="expertise" class="expertise">
-            <div class="container">
-                <div class="section-header reveal-on-scroll">
-                    <span class="section-number">03 / TECHNICAL EXPERTISE</span>
-                    <h2 class="section-title">Technical Capabilities.</h2>
-                    <p class="section-subtitle">Categorized competencies across backend architecture, database systems,
-                        and AI engineering.</p>
-                </div>
-
-                <div class="expertise-grid">
-                    <div class="expertise-card reveal-on-scroll stagger-1">
-                        <h3 class="expertise-category-title"><i class="fas fa-server"></i> Backend Engineering</h3>
-                        <div class="expertise-pills">
-                            <span class="pill">Python</span>
-                            <span class="pill">Django</span>
-                            <span class="pill">Django REST Framework</span>
-                            <span class="pill">FastAPI</span>
-                            <span class="pill">REST APIs</span>
-                            <span class="pill">OOP</span>
-                        </div>
-                    </div>
-
-                    <div class="expertise-card reveal-on-scroll stagger-2">
-                        <h3 class="expertise-category-title"><i class="fas fa-database"></i> Databases</h3>
-                        <div class="expertise-pills">
-                            <span class="pill">MySQL</span>
-                            <span class="pill">PostgreSQL</span>
-                            <span class="pill">SQLite</span>
-                            <span class="pill">MongoDB</span>
-                            <span class="pill">SQL</span>
-                        </div>
-                    </div>
-
-                    <div class="expertise-card reveal-on-scroll stagger-1">
-                        <h3 class="expertise-category-title"><i class="fas fa-robot"></i> AI Engineering</h3>
-                        <div class="expertise-pills">
-                            <span class="pill">LLM APIs</span>
-                            <span class="pill">LangChain</span>
-                            <span class="pill">LangGraph</span>
-                            <span class="pill">RAG</span>
-                            <span class="pill">Document Processing</span>
-                            <span class="pill">AI Automation</span>
-                        </div>
-                    </div>
-
-                    <div class="expertise-card reveal-on-scroll stagger-2">
-                        <h3 class="expertise-category-title"><i class="fas fa-tools"></i> Tools & Engineering</h3>
-                        <div class="expertise-pills">
-                            <span class="pill">Git</span>
-                            <span class="pill">GitHub</span>
-                            <span class="pill">Docker</span>
-                            <span class="pill">VS Code</span>
-                            <span class="pill">API Testing</span>
-                            <span class="pill">Debugging</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Experience Section -->
-        <section id="experience" class="experience">
-            <div class="container">
-                <div class="section-header reveal-on-scroll">
-                    <span class="section-number">04 / EXPERIENCE</span>
-                    <h2 class="section-title">Experience</h2>
-                    <p class="section-subtitle">Hands-on experience across backend development, API design, and system
-                        building.</p>
-                </div>
-
-                <div class="experience-timeline reveal-on-scroll">
-                    <div class="experience-card reveal-on-scroll stagger-1">
-                        <div class="experience-header">
-                            <h3 class="experience-role">Python Backend & Web Developer</h3>
-                            <span class="experience-date">2024 – Present</span>
-                        </div>
-                        <div class="experience-org">Independent & System Development</div>
-                        <ul class="experience-bullets">
-                            <li>Engineered production-grade web applications and RESTful APIs using Python, Django, and
-                                Django REST Framework.</li>
-                            <li>Designed relational database schemas, query optimizations, and role-based access control
-                                models.</li>
-                            <li>Integrated third-party LLM and AI services into automated content pipelines and web
-                                platforms.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Recognition Section -->
-        <section id="recognition" class="recognition">
-            <div class="container">
-                <div class="section-header reveal-on-scroll">
-                    <span class="section-number">05 / RECOGNITION</span>
-                    <h2 class="section-title">Recognition</h2>
-                    <p class="section-subtitle">Research, competitions, and work beyond coursework.</p>
-                </div>
-
-                <div class="recognition-featured reveal-on-scroll stagger-1">
-                    <div>
-                        <div class="recognition-badge">DISTRICT LEVEL FINALIST</div>
-                        <h3 class="recognition-title">20th Avishkar Inter-Collegiate Research Convention (2025–26)</h3>
-                        <p class="recognition-subtitle">Represented TIMSCDR at District Level (PG Category) — University
-                            of Mumbai</p>
-                        <p class="recognition-details">
-                            Engineered <strong>MediBuddy – IoT-Based Smart Medicine Box</strong> to address medication
-                            non-adherence.
-                            Integrated low-cost ESP8266 microcontrollers with Firebase cloud messaging and precise
-                            timing hardware, reducing market hardware cost by 50%.
-                        </p>
-                        <p class="recognition-details">
-                            <strong>Mentor:</strong> Dr. Ashwini Renavikar<br>
-                            <strong>Team Researchers:</strong> Vikash Chaurasiya, Kunal Chaurasiya, Jeevita Biliava,
-                            Gaurav Dixit, Riddhi Chheda
-                        </p>
-                    </div>
-                    <div class="recognition-media">
-                        <img src="assets/images/avishkar/avishkar banner.jpg" alt="Avishkar Research Convention Banner"
-                            loading="lazy">
-                    </div>
-                </div>
-
-                <div class="gallery-grid reveal-on-scroll stagger-2">
-                    <div class="gallery-item" data-image="assets/images/avishkar/group photo1.png"
-                        data-caption="Team Collaboration Session">
-                        <img src="assets/images/avishkar/group photo1.png" alt="Team Collaboration Session"
-                            loading="lazy">
-                    </div>
-                    <div class="gallery-item" data-image="assets/images/avishkar/group photo2.png"
-                        data-caption="Project Presentation Group">
-                        <img src="assets/images/avishkar/group photo2.png" alt="Project Presentation Group"
-                            loading="lazy">
-                    </div>
-                    <div class="gallery-item" data-image="assets/images/avishkar/Zonal round poster.png"
-                        data-caption="Poster (Zonal Round)">
-                        <img src="assets/images/avishkar/Zonal round poster.png" alt="Poster (Zonal Round)"
-                            loading="lazy">
-                    </div>
-                    <div class="gallery-item" data-image="assets/images/avishkar/final round poster.png"
-                        data-caption="Poster (District Round)">
-                        <img src="assets/images/avishkar/final round poster.png" alt="Poster (District Round)"
-                            loading="lazy">
-                    </div>
-                    <div class="gallery-item" data-image="assets/images/avishkar/zonal crtificate.png"
-                        data-caption="Participation Certificate (Zonal Round)">
-                        <img src="assets/images/avishkar/zonal crtificate.png"
-                            alt="Participation Certificate (Zonal Round)" loading="lazy">
-                    </div>
-                    <div class="gallery-item" data-image="assets/images/avishkar/district certificate.png"
-                        data-caption="Participation Certificate (District Round)">
-                        <img src="assets/images/avishkar/district certificate.png"
-                            alt="Participation Certificate (District Round)" loading="lazy">
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Lightbox Modal for Gallery -->
-        <div class="lightbox-modal" id="imageModal" aria-hidden="true">
-            <div class="modal-overlay"></div>
-            <div class="modal-content">
-                <button class="modal-close" id="modalClose" aria-label="Close modal"><i
-                        class="fas fa-times"></i></button>
-                <button class="modal-nav prev" id="modalPrev" aria-label="Previous image"><i
-                        class="fas fa-chevron-left"></i></button>
-                <button class="modal-nav next" id="modalNext" aria-label="Next image"><i
-                        class="fas fa-chevron-right"></i></button>
-
-                <div class="modal-image-container">
-                    <img id="modalImage" src="" alt="Enlarged achievement gallery view">
-                </div>
+            <div class="portrait">
+                <img src="assets/web/vikash-900.webp" srcset="assets/web/vikash-480.webp 480w, assets/web/vikash-900.webp 900w" sizes="(max-width: 760px) 212px, 370px" fetchpriority="high" width="900" height="900" alt="Vikash R. Chaurasiya">
             </div>
         </div>
+        <div class="container highlights">
+            <a href="#recognition"><svg class="icon cup" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v6a5 5 0 0 1-10 0z M7 5H2q0 7 6 7 M17 5h5q0 7-6 7 M12 14v6 M7 21h10"/></svg><div>GenAI Ignite 2026<small>First place · ICAIM</small></div></a>
+            <a href="#avishkar"><svg class="icon medal" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10 4 2h6l3 6 M16 10l4-8h-6l-3 6 M19 15a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M10 15l1.5 1.5L15 13"/></svg><div>Avishkar Research Convention<small>District finalist · 2025–26</small></div></a>
+            <a href="#education"><svg class="icon cap" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 9l11-6 11 6-11 6z M6 12v5q6 5 12 0v-5 M22 10v7"/></svg><div>MCA candidate<small>TIMSCDR, Mumbai · 2027</small></div></a>
+        </div>
+    </section>
 
-        <!-- Education Section -->
-        <section id="education" class="education">
-            <div class="container">
-                <div class="section-header reveal-on-scroll">
-                    <span class="section-number">06 / EDUCATION</span>
-                    <h2 class="section-title">Education</h2>
-                </div>
+    <section id="work" class="container block">
+        <h2>Selected projects</h2>
+        <div class="pair">
+            <article class="card project flagship">
+                <div class="project-copy">
+                    <div class="label">01 / Housing society management</div>
+                    <h3>Panchayat</h3>
+                    <p>I built a Django platform where residents report issues, guards manage visitor passes, and committees review complaints sorted by AI.</p>
+                    <strong>4 user roles · 10+ modules</strong>
+                    <small>Django · MySQL · REST APIs · Gemini</small>
+                    <div class="actions">
+                        <a class="btn primary" href="projects/panchayat.html" aria-label="Panchayat case study">Case study <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
 
-                <div class="education-grid">
-                    <div class="education-card reveal-on-scroll stagger-1">
-                        <div class="education-card-header">
-                            <div class="education-logo">
-                                <img src="assets/images/timscdr-logo.jpg" alt="TIMSCDR logo" loading="lazy" width="60"
-                                    height="60">
-                            </div>
-                            <div class="education-header-text">
-                                <h3 class="education-degree">MCA — Computer Applications</h3>
-                                <p class="education-institution">TIMSCDR · University of Mumbai</p>
-                            </div>
-                        </div>
-                        <span class="education-meta">2025 – Present</span>
-                    </div>
-
-                    <div class="education-card reveal-on-scroll stagger-2">
-                        <div class="education-card-header">
-                            <div class="education-logo">
-                                <img src="assets/images/tmv-logo.jpg" alt="Tilak Maharashtra Vidyapeeth logo"
-                                    loading="lazy" width="60" height="60">
-                            </div>
-                            <div class="education-header-text">
-                                <h3 class="education-degree">BCA — Computer Applications</h3>
-                                <p class="education-institution">Tilak Maharashtra Vidyapeeth</p>
-                            </div>
-                        </div>
-                        <span class="education-meta">2022 – 2025 · CGPA: 8.17</span>
-                    </div>
-
-                    <div class="education-card reveal-on-scroll stagger-1">
-                        <div class="education-card-header">
-                            <div class="education-logo">
-                                <img src="assets/images/prakash-logo.png"
-                                    alt="Prakash Junior College of Science and Commerce logo" loading="lazy" width="60"
-                                    height="60">
-                            </div>
-                            <div class="education-header-text">
-                                <h3 class="education-degree">HSC — Higher Secondary Certificate</h3>
-                                <p class="education-institution">Prakash Junior College of Science and Commerce</p>
-                                <p class="education-board">Maharashtra State Board of Secondary and Higher Secondary
-                                    Education, Pune</p>
-                            </div>
-                        </div>
-                        <span class="education-meta">2021 – 2022 · Percentage: 64.50%</span>
-                    </div>
-
-                    <div class="education-card reveal-on-scroll stagger-2">
-                        <div class="education-card-header">
-                            <div class="education-logo">
-                                <img src="assets/images/cosmos-logo.png" alt="Cosmos High School logo" loading="lazy"
-                                    width="60" height="60">
-                            </div>
-                            <div class="education-header-text">
-                                <h3 class="education-degree">SSC — Secondary School Certificate</h3>
-                                <p class="education-institution">Cosmos High School</p>
-                                <p class="education-board">Maharashtra State Board of Secondary and Higher Secondary
-                                    Education, Pune</p>
-                            </div>
-                        </div>
-                        <span class="education-meta">2019 – 2020 · Percentage: 81.40%</span>
+                        <a href="https://github.com/Vikash97600/Panchayat-housing-society" aria-label="Panchayat on GitHub">GitHub ↗</a>
                     </div>
                 </div>
-            </div>
-        </section>
+                <a class="screen" href="projects/panchayat.html"><img src="assets/web/panchayat-1500.webp" srcset="assets/web/panchayat-720.webp 720w, assets/web/panchayat-1500.webp 1500w" sizes="(max-width: 800px) 90vw, 550px" alt="Panchayat application preview" width="1919" height="871" loading="lazy" decoding="async"></a>
+            </article>
+            <article class="card project ">
+                <div class="project-copy">
+                    <div class="label">02 / Local hiring marketplace</div>
+                    <h3>Shiftly</h3>
+                    <p>I built location filters, employer verification and application tracking to connect students with nearby shifts.</p>
 
-        <!-- Selected Certifications Section -->
-        <section id="certifications" class="certifications">
-            <div class="container">
-                <div class="section-header reveal-on-scroll">
-                    <span class="section-number">07 / SELECTED CERTIFICATIONS</span>
-                    <h2 class="section-title">Verified Certifications</h2>
-                </div>
+                    <small>Python · Django · MySQL</small>
+                    <div class="actions">
+                        <a class="btn primary" href="projects/shiftly.html" aria-label="Shiftly case study">Case study <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
 
-                <div class="certifications-grid reveal-on-scroll stagger-1">
-                    <div class="certification-card">
-                        <div>
-                            <span class="cert-issuer">Amazon Web Services</span>
-                            <h3 class="cert-name">AWS Academy Graduate — Cloud Foundations</h3>
-                        </div>
-                        <a href="assets/images/AWS Cloud_Foundations Training Certificate.pdf" target="_blank"
-                            rel="noopener" class="cert-link">View Certificate <i
-                                class="fas fa-arrow-up-right-from-square"></i></a>
-                    </div>
-
-                    <div class="certification-card">
-                        <div>
-                            <span class="cert-issuer">IBM SkillsBuild</span>
-                            <h3 class="cert-name">Generative AI in Action</h3>
-                        </div>
-                        <a href="assets/images/IBM Generative Ai.pdf" target="_blank" rel="noopener"
-                            class="cert-link">View Certificate <i class="fas fa-arrow-up-right-from-square"></i></a>
-                    </div>
-
-                    <div class="certification-card">
-                        <div>
-                            <span class="cert-issuer">DSCI Skill Centre</span>
-                            <h3 class="cert-name">DSCI Cybersecurity Certificate</h3>
-                        </div>
-                        <a href="assets/images/Dsci Cyber Security Certificate.pdf" target="_blank" rel="noopener"
-                            class="cert-link">View Certificate <i class="fas fa-arrow-up-right-from-square"></i></a>
-                    </div>
-
-                    <div class="certification-card">
-                        <div>
-                            <span class="cert-issuer">AICTE & Wadhwani Foundation</span>
-                            <h3 class="cert-name">Certificate of Participation (IDE Bootcamp)</h3>
-                        </div>
-                        <a href="assets/images/ide bootcamp/IDE bootcamp certificate.jpeg" target="_blank"
-                            rel="noopener" class="cert-link">View Certificate <i
-                                class="fas fa-arrow-up-right-from-square"></i></a>
-                    </div>
-
-                    <div class="certification-card">
-                        <div>
-                            <span class="cert-issuer">Udemy</span>
-                            <h3 class="cert-name">Web Programming in Python</h3>
-                        </div>
-                        <a href="assets/images/Python course certificate.pdf" target="_blank" rel="noopener"
-                            class="cert-link">View Certificate <i class="fas fa-arrow-up-right-from-square"></i></a>
-                    </div>
-
-                    <div class="certification-card">
-                        <div>
-                            <span class="cert-issuer">Learn More Pro</span>
-                            <h3 class="cert-name">Structured Query Language (SQL)</h3>
-                        </div>
-                        <a href="assets/images/SQL Certificate.pdf" target="_blank" rel="noopener"
-                            class="cert-link">View Certificate <i class="fas fa-arrow-up-right-from-square"></i></a>
+                        <a href="https://github.com/Vikash97600/SHIFTLY" aria-label="Shiftly on GitHub">GitHub ↗</a>
                     </div>
                 </div>
-            </div>
-        </section>
+                <a class="screen" href="projects/shiftly.html"><img src="assets/web/shiftly-1500.webp" srcset="assets/web/shiftly-720.webp 720w, assets/web/shiftly-1500.webp 1024w" sizes="(max-width: 800px) 90vw, 550px" alt="Shiftly application preview" width="1024" height="549" loading="lazy" decoding="async"></a>
+            </article>
+            <article class="card project ">
+                <div class="project-copy">
+                    <div class="label">03 / Offline password vault</div>
+                    <h3>LockVault</h3>
+                    <p>I used browser encryption and local storage to build a password vault that works offline.</p>
 
-        <!-- Contact Section -->
-        <section id="contact" class="contact">
-            <div class="container">
-                <div class="section-header reveal-on-scroll">
-                    <span class="section-number">08 / CONTACT</span>
-                </div>
-
-                <div class="contact-wrapper reveal-on-scroll stagger-1">
-                    <div class="contact-info">
-                        <h2 class="contact-info-title">Have a problem worth solving?</h2>
-                        <p class="contact-info-desc">
-                            I'm interested in backend engineering, Python development, and AI-powered applications.
-                        </p>
-
-                        <div class="contact-buttons">
-                            <a href="mailto:vikashch97600@gmail.com" class="btn primary">EMAIL ME <span
-                                    class="arrow">→</span></a>
-                            <a href="https://wa.me/919372483191?text=Hi%20Vikash,%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20connect."
-                                target="_blank" rel="noopener" class="btn secondary"><i
-                                    class="fa-brands fa-whatsapp"></i> WHATSAPP <span class="arrow">→</span></a>
-                            <a href="https://www.linkedin.com/in/vikash97600/" target="_blank" rel="noopener"
-                                class="btn secondary">LINKEDIN <span class="arrow">→</span></a>
-                            <a href="https://github.com/Vikash97600" target="_blank" rel="noopener"
-                                class="btn outline">GITHUB <span class="arrow">→</span></a>
-                        </div>
+                    <small>JavaScript · Web Crypto · IndexedDB</small>
+                    <div class="actions">
+                        <a class="btn primary" href="projects/lockvault.html" aria-label="LockVault case study">Case study <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+                        <a href="https://lock-vault-phi.vercel.app/">Demo ↗</a>
+                        <a href="https://github.com/Vikash97600/LockVault" aria-label="LockVault on GitHub">GitHub ↗</a>
                     </div>
-
-                    <form id="contactForm" class="contact-form" novalidate>
-                        <!-- Honeypot Anti-Spam Protection (Visually Hidden) -->
-                        <div class="form-group-hp" aria-hidden="true">
-                            <label for="contact_company">Do not fill this field</label>
-                            <input type="text" id="contact_company" name="_gotcha" tabindex="-1" autocomplete="off">
-                        </div>
-
-                        <div class="form-group">
-                            <label for="name">Your Name</label>
-                            <input type="text" id="name" name="name" placeholder="John Doe" required
-                                autocomplete="name">
-                            <span class="field-error" id="nameError">Please enter your name.</span>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="email">Your Email</label>
-                            <input type="email" id="email" name="email" placeholder="john@example.com" required
-                                autocomplete="email">
-                            <span class="field-error" id="emailError">Please enter a valid email address.</span>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="message">Your Message</label>
-                            <textarea id="message" name="message" rows="5" placeholder="How can I help you?"
-                                required></textarea>
-                            <span class="field-error" id="messageError">Please enter your message.</span>
-                        </div>
-
-                        <button type="submit" id="contactSubmitBtn" class="btn primary full-width">
-                            <span class="btn-text">SEND MESSAGE</span> <span class="arrow">→</span>
-                        </button>
-
-                        <div id="contactStatus" class="contact-status" role="status" aria-live="polite"
-                            style="display: none;"></div>
-                    </form>
                 </div>
-            </div>
-        </section>
-    </main>
+                <a class="screen" href="projects/lockvault.html"><img src="assets/web/lockvault-project-1500.webp" srcset="assets/web/lockvault-project-720.webp 720w, assets/web/lockvault-project-1500.webp 1500w" sizes="(max-width: 800px) 90vw, 550px" alt="LockVault application preview" width="1917" height="870" loading="lazy" decoding="async"></a>
+            </article>
+        </div>
+        <details class="archive">
+            <summary>More projects</summary>
+            <a class="row" href="projects/ai-blog-generator.html">AI Blog Generator <small>YouTube to article · Django, AssemblyAI</small> →</a>
+            <a class="row" href="https://github.com/Vikash97600/Employee-Record-Management-System">Employee Record Management <small>Django, MySQL · GitHub</small> ↗</a>
+            <a class="row" href="https://github.com/Vikash97600/Banking-System-DSA-Concept-">Banking Management System <small>Java, Swing · GitHub</small> ↗</a>
+        </details>
+    </section>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-top">
-                <div class="footer-brand">
-                    <a href="#home" class="logo">VIKASH<span class="logo-dot">.</span></a>
-                    <p>Python Backend Developer<br>Django · APIs · SQL · AI</p>
-                </div>
+    <section id="experience" class="container block split">
+        <h2>Experience</h2>
+        <div class="timeline">
+            <article>
+                <small>2024 – Present</small>
+                <h3>Independent software developer</h3>
+                <p>Personal and academic projects</p>
+                <p>I design relational databases, implement role-based permissions and integrate AI services into Django applications.</p>
+                <p>For Panchayat, I separated visitor approvals from financial records using Django permission groups. In Shiftly, I added employer verification and an audit log for moderation actions.</p>
+                <a href="projects/panchayat.html">Explore the implementation →</a>
+            </article>
+        </div>
+    </section>
+    <section id="expertise" class="container block split">
+        <h2>Technical expertise</h2>
+        <div>
+            <a class="skill" href="projects/panchayat.html"><span class="label">01</span><div>Backend<small>Python, Django, Django REST Framework, REST APIs</small></div>↗</a>
+            <a class="skill" href="projects/shiftly.html"><span class="label">02</span><div>Databases<small>MySQL, PostgreSQL, SQLite, Django ORM</small></div>↗</a>
+            <a class="skill" href="projects/ai-blog-generator.html"><span class="label">03</span><div>AI integration<small>Gemini, AssemblyAI, OpenRouter, structured JSON</small></div>↗</a>
+            <a class="skill" href="https://github.com/Vikash97600"><span class="label">04</span><div>Development tools<small>Git, GitHub, Postman, VS Code</small></div>↗</a>
+        </div>
+    </section>
 
-                <div class="footer-nav">
-                    <a href="#about">About</a>
-                    <a href="#work">Work</a>
-                    <a href="#expertise">Expertise</a>
-                    <a href="#experience">Experience</a>
-                    <a href="#contact">Contact</a>
-                </div>
-            </div>
+    <section id="recognition" class="container block">
+        <h2>Achievements</h2>
+        <div class="pair">
+            <article class="card award">
+                <div class="label"><svg class="icon cup" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v6a5 5 0 0 1-10 0z M7 5H2q0 7 6 7 M17 5h5q0 7-6 7 M12 14v6 M7 21h10"/></svg> First place · ICAIM 2026</div>
+                <h3>GenAI Ignite</h3>
+                <p>I developed <strong>PrivacyGuard AI</strong>, a tool that analyzes privacy risks and assigns a score to help people assess them.</p>
+                <a href="Vikash-Chaurasiya-Resume.pdf#page=1">View resume ↗</a>
+            </article>
+            <article class="card award" id="avishkar">
+                <div class="label"><svg class="icon medal" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10 4 2h6l3 6 M16 10l4-8h-6l-3 6 M19 15a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M10 15l1.5 1.5L15 13"/></svg> District finalist · 2025–26</div>
+                <h3>Avishkar Research Convention</h3>
+                <p>Our TIMSCDR team built <strong>MediBuddy</strong>, a smart medicine box that pairs timed reminders with Firebase notifications.</p>
+                <details>
+                    <summary>Team, posters and certificates</summary>
+                    <p>With Kunal Chaurasiya, Jeevita Biliava, Gaurav Dixit and Riddhi Chheda. Mentored by Dr. Ashwini Renavikar.</p>
+                    <div class="gallery">
+                        <a href="assets/images/avishkar/group photo1.png"><img loading="lazy" src="assets/web/group-photo1-480.webp" width="160" height="112" alt="Team collaboration"></a>
+                        <a href="assets/images/avishkar/group photo2.png"><img loading="lazy" src="assets/web/group-photo2-480.webp" width="160" height="112" alt="Project presentation"></a>
+                        <a href="assets/images/avishkar/Zonal round poster.png"><img loading="lazy" src="assets/web/zonal-round-poster-480.webp" width="160" height="112" alt="Zonal poster"></a>
+                        <a href="assets/images/avishkar/final round poster.png"><img loading="lazy" src="assets/web/final-round-poster-480.webp" width="160" height="112" alt="District poster"></a>
+                        <a href="assets/images/avishkar/zonal crtificate.png"><img loading="lazy" src="assets/web/zonal-crtificate-480.webp" width="160" height="112" alt="Zonal certificate"></a>
+                        <a href="assets/images/avishkar/district certificate.png"><img loading="lazy" src="assets/web/district-certificate-480.webp" width="160" height="112" alt="District certificate"></a>
+                    </div>
+                </details>
+            </article>
+        </div>
+    </section>
 
-            <div class="footer-bottom">
-                <p>&copy; 2026 Vikash R. Chaurasiya. All rights reserved.</p>
-                <div class="footer-nav">
-                    <a href="https://github.com/Vikash97600" target="_blank" rel="noopener">GitHub</a>
-                    <a href="https://www.linkedin.com/in/vikash97600/" target="_blank" rel="noopener">LinkedIn</a>
-                    <a href="https://wa.me/919372483191?text=Hi%20Vikash,%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20connect."
-                        target="_blank" rel="noopener">WhatsApp</a>
-                    <a href="mailto:vikashch97600@gmail.com">Email</a>
-                </div>
+    <section id="about" class="container block pair">
+        <div>
+            <h2>About me</h2>
+            <p>I’m Vikash, a Python developer based in Mumbai. I’m pursuing my MCA at TIMSCDR and looking for a backend team where I can contribute and learn from experienced engineers.</p>
+            <p>I like working through questions users rarely see. Who can approve a visitor? Which shifts should appear for a student? Those decisions shape how I design databases, APIs and permissions.</p>
+            <div id="education">
+                <h3>Education</h3>
+                <p><strong>Master of Computer Applications</strong><br>TIMSCDR · Expected June 2027</p>
+                <p><strong>Bachelor of Computer Applications</strong><br>Tilak Maharashtra Vidyapeeth · 2025 · 8.17 CGPA</p>
+                <details><summary>School qualifications</summary><p>HSC · 2022 · 64.50%<br>SSC · 2020 · 81.40%</p></details>
             </div>
         </div>
-    </footer>
-
-    <!-- ==========================================================================
-         60-SECOND RECRUITER SNAPSHOT MODAL (EXECUTIVE DIGEST)
-         ========================================================================== -->
-    <div class="recruiter-modal-overlay" id="recruiterModal" aria-hidden="true" role="dialog"
-        aria-labelledby="digestModalTitle">
-        <div class="recruiter-modal-backdrop" id="recruiterBackdrop"></div>
-        <div class="recruiter-modal-container">
-            <!-- Modal Header -->
-            <div class="recruiter-modal-header">
-                <div class="header-left">
-                    <!-- Desktop Header Content -->
-                    <div class="desktop-header-content">
-
-                        <h2 id="digestModalTitle" class="digest-headline">Vikash R. Chaurasiya</h2>
-                        <p class="digest-subheading">
-                            <span class="role-highlight">Python Backend Developer</span> · REST APIs · Relational
-                            Databases · Practical AI Systems
-                        </p>
-                    </div>
-                    <!-- Mobile Compact Header Bar -->
-                    <div class="mobile-header-bar">
-                        <span class="mobile-bar-icon">⚡</span>
-                        <span class="mobile-bar-title">Recruiter Digest</span>
-                    </div>
-                </div>
-                <div class="header-right">
-                    <div class="availability-badge">
-                        <span class="status-dot"></span>
-                        <span>Open for Immediate Opportunities</span>
-                    </div>
-                    <a href="Vikash resume.pdf" target="_blank" class="mobile-header-resume-btn"
-                        aria-label="Download Resume PDF">
-                        <i class="fa-solid fa-file-arrow-down"></i> <span>Resume</span>
-                    </a>
-                    <button class="modal-close-icon" id="recruiterModalClose" aria-label="Close Recruiter Digest">
-                        <i class="fa-solid fa-xmark"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Modal Content (Scrollable) -->
-            <div class="recruiter-modal-body">
-                <!-- Mobile Candidate Intro Hero (visible on mobile only) -->
-                <div class="mobile-digest-hero">
-                    <div class="mobile-hero-meta">
-                        <span class="digest-pill"><span class="zap-icon">⚡</span> EXECUTIVE SNAPSHOT</span>
-                        <span class="availability-badge-mobile">
-                            <span class="status-dot"></span>
-                            <span>Immediate Joiner</span>
-                        </span>
-                    </div>
-                    <h2 class="mobile-hero-name">Vikash R. Chaurasiya</h2>
-                    <p class="mobile-hero-role">
-                        <span class="role-highlight">Python Backend Developer</span> · REST APIs · Relational Databases
-                        · Practical AI Systems
-                    </p>
-                    <div class="mobile-quick-actions">
-                        <a href="Vikash resume.pdf" target="_blank" class="mobile-quick-cta primary">
-                            <i class="fa-solid fa-file-arrow-down"></i> Resume PDF
-                        </a>
-                        <a href="https://wa.me/919372483191?text=Hi%20Vikash,%20I%20reviewed%20your%2060-second%20recruiter%20digest%20and%20would%20like%20to%20connect%20regarding%20an%20opportunity."
-                            target="_blank" rel="noopener" class="mobile-quick-cta whatsapp">
-                            <i class="fa-brands fa-whatsapp"></i> WhatsApp
-                        </a>
-                        <a href="mailto:vikashch97600@gmail.com?subject=Opportunity%20Discussion%20-%20Vikash%20Chaurasiya"
-                            class="mobile-quick-cta email">
-                            <i class="fa-solid fa-envelope"></i> Email
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Fast-Facts Quick Signals Matrix -->
-                <div class="digest-matrix-grid">
-                    <div class="matrix-card">
-                        <div class="matrix-label"><i class="fa-solid fa-code"></i> CORE STACK</div>
-                        <div class="matrix-value">Python · Django · REST APIs · MySQL · PostgreSQL</div>
-                    </div>
-                    <div class="matrix-card">
-                        <div class="matrix-label"><i class="fa-solid fa-graduation-cap"></i> EDUCATION</div>
-                        <div class="matrix-value">MCA (TIMSCDR, 2025–27) · BCA (TMV, 8.17 CGPA)</div>
-                    </div>
-                    <div class="matrix-card">
-                        <div class="matrix-label"><i class="fa-solid fa-trophy"></i> RECOGNITION</div>
-                        <div class="matrix-value">1st Place GenAI Ignite '26 · Avishkar Research Finalist</div>
-                    </div>
-                    <div class="matrix-card">
-                        <div class="matrix-label"><i class="fa-solid fa-location-dot"></i> LOCATION</div>
-                        <div class="matrix-value">Mumbai, Maharashtra · Open to Remote & Relocation</div>
-                    </div>
-                </div>
-
-                <!-- Section: Top 3 Flagship Projects with Quantified Impact -->
-                <div class="digest-section">
-                    <div class="section-title-strip">
-                        <span class="section-index">01</span>
-                        <h3>Top 3 Flagship Projects (With Measured Impact)</h3>
-                    </div>
-
-                    <div class="digest-projects-list">
-                        <!-- Project 1: Panchayat -->
-                        <div class="digest-project-item">
-                            <div class="project-item-top">
-                                <div>
-                                    <h4 class="item-title">1. PANCHAYAT — AI-Powered Housing Society Management</h4>
-                                    <div class="item-stack">Python · Django · MySQL · Google Gemini API · REST APIs
-                                    </div>
-                                </div>
-                                <div class="item-links">
-                                    <a href="projects/panchayat.html" class="quick-link">Case Study →</a>
-                                    <a href="https://github.com/Vikash97600/Panchayat-housing-society" target="_blank"
-                                        rel="noopener" class="quick-link">GitHub →</a>
-                                </div>
-                            </div>
-                            <div class="impact-metrics-strip">
-                                <span class="metric-pill"><strong>10+</strong> Smart Modules</span>
-                                <span class="metric-pill"><strong>4</strong> User Roles (RBAC)</span>
-                                <span class="metric-pill"><strong>1000+</strong> Residents Supported</span>
-                                <span class="metric-pill"><strong>70%+</strong> Efficiency Improvement</span>
-                            </div>
-                            <p class="item-desc">
-                                Engineered a full-stack platform managing society workflows with custom 4-role RBAC.
-                                Automated resident complaint triage and categorization by constraining LLM responses to
-                                strict JSON schemas to guarantee zero parsing errors; integrated multilingual voice
-                                bylaw querying and visitor gatepass verification.
-                            </p>
-                        </div>
-
-                        <!-- Project 2: SHIFTLY -->
-                        <div class="digest-project-item">
-                            <div class="project-item-top">
-                                <div>
-                                    <h4 class="item-title">2. SHIFTLY — Location-Based, Swipe-to-Hire Part-Time Job
-                                        Marketplace</h4>
-                                    <div class="item-stack">Python · Django · MySQL · Bootstrap 5 · JavaScript</div>
-                                </div>
-                                <div class="item-links">
-                                    <a href="projects/shiftly.html" class="quick-link">Case Study →</a>
-                                    <a href="https://github.com/Vikash97600/SHIFTLY" target="_blank" rel="noopener"
-                                        class="quick-link">GitHub →</a>
-                                </div>
-                            </div>
-                            <div class="impact-metrics-strip">
-                                <span class="metric-pill"><strong>Radius-Based</strong> Matching Engine</span>
-                                <span class="metric-pill"><strong>Dual Trust</strong> Reputation Scoring</span>
-                                <span class="metric-pill"><strong>Admin Moderation</strong> Audit Trail</span>
-                                <span class="metric-pill"><strong>Multi-Tenant</strong> Separation</span>
-                            </div>
-                            <p class="item-desc">
-                                Built a location-aware hiring platform linking college students to nearby flexible
-                                shifts. Engineered server-side proximity calculation against custom business hiring
-                                radiuses, a multi-step enterprise verification workflow to prevent fraudulent job
-                                postings, and an immutable admin activity log.
-                            </p>
-                        </div>
-
-                        <!-- Project 3: LockVault -->
-                        <div class="digest-project-item">
-                            <div class="project-item-top">
-                                <div>
-                                    <h4 class="item-title">3. LOCKVAULT — Zero-Knowledge Client-Side Password Vault</h4>
-                                    <div class="item-stack">Web Crypto API · AES-256-GCM · PBKDF2 (100k) · WebAuthn ·
-                                        IndexedDB</div>
-                                </div>
-                                <div class="item-links">
-                                    <a href="https://lock-vault-phi.vercel.app/" target="_blank" rel="noopener"
-                                        class="quick-link primary-link">Live Demo →</a>
-                                    <a href="projects/lockvault.html" class="quick-link">Case Study →</a>
-                                    <a href="https://github.com/Vikash97600/LockVault" target="_blank" rel="noopener"
-                                        class="quick-link">GitHub →</a>
-                                </div>
-                            </div>
-                            <div class="impact-metrics-strip">
-                                <span class="metric-pill"><strong>100,000</strong> PBKDF2 Iterations</span>
-                                <span class="metric-pill"><strong>0 Bytes</strong> Server Data Footprint</span>
-                                <span class="metric-pill"><strong>Sub-100ms</strong> Crypto Operations</span>
-                                <span class="metric-pill"><strong>WebAuthn</strong> Biometric Passkeys</span>
-                            </div>
-                            <p class="item-desc">
-                                Architected a zero-knowledge credential vault executing entirely in browser memory. Key
-                                derivation via PBKDF2 SHA-256 with 100,000 rounds protects against offline brute-force,
-                                while WebAuthn biometric passkeys enable passwordless re-authentication with local
-                                encrypted IndexedDB persistence.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Section: Complete Technical Capabilities Matrix -->
-                <div class="digest-section">
-                    <div class="section-title-strip">
-                        <span class="section-index">02</span>
-                        <h3>Technical Skills Taxonomy</h3>
-                    </div>
-                    <div class="skills-taxonomy-grid">
-                        <div class="taxonomy-col">
-                            <h5>Backend Engineering</h5>
-                            <div class="mini-pills">
-                                <span>Python (Advanced)</span>
-                                <span>Django</span>
-                                <span>Django REST Framework</span>
-                                <span>FastAPI (Foundational)</span>
-                                <span>Flask</span>
-                                <span>OOP / Design Patterns</span>
-                            </div>
-                        </div>
-                        <div class="taxonomy-col">
-                            <h5>Databases & ORM</h5>
-                            <div class="mini-pills">
-                                <span>MySQL</span>
-                                <span>PostgreSQL</span>
-                                <span>SQLite</span>
-                                <span>Django ORM</span>
-                                <span>Query Optimization</span>
-                                <span>Schema Modeling</span>
-                            </div>
-                        </div>
-                        <div class="taxonomy-col">
-                            <h5>AI, Security & APIs</h5>
-                            <div class="mini-pills">
-                                <span>LLM APIs (Gemini, Groq)</span>
-                                <span>Structured JSON Output</span>
-                                <span>Prompt Engineering</span>
-                                <span>Web Crypto (AES-256-GCM)</span>
-                                <span>Role-Based Access Control</span>
-                                <span>CSRF & Session Security</span>
-                            </div>
-                        </div>
-                        <div class="taxonomy-col">
-                            <h5>Tools, DevOps & Practices</h5>
-                            <div class="mini-pills">
-                                <span>Git & GitHub</span>
-                                <span>Postman API Testing</span>
-                                <span>Docker</span>
-                                <span>Netlify & Vercel</span>
-                                <span>VS Code</span>
-                                <span>Agile Collaboration</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Section: Practical Experience & Internships -->
-                <div class="digest-section">
-                    <div class="section-title-strip">
-                        <span class="section-index">03</span>
-                        <h3>Experience & Internship Highlights</h3>
-                    </div>
-                    <div class="digest-exp-cards">
-                        <div class="digest-exp-item">
-                            <div class="exp-head">
-                                <strong>Python Backend & Web Developer (Independent)</strong>
-                                <span class="exp-period">2024 – Present</span>
-                            </div>
-                            <p>Engineered production-grade web systems, relational database models, and LLM-integrated
-                                automation pipelines (Django, MySQL, REST APIs).</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Modal Footer: High-Priority Fast Actions -->
-            <div class="recruiter-modal-footer">
-                <div class="footer-cta-text">
-                    Ready to schedule an interview or discuss a role?
-                </div>
-                <div class="footer-actions">
-                    <a href="Vikash resume.pdf" target="_blank" class="btn primary small">
-                        <i class="fa-solid fa-file-arrow-down"></i> DOWNLOAD RESUME
-                    </a>
-                    <a href="https://wa.me/919372483191?text=Hi%20Vikash,%20I%20reviewed%20your%2060-second%20recruiter%20digest%20and%20would%20like%20to%20connect%20regarding%20an%20opportunity."
-                        target="_blank" rel="noopener" class="btn secondary small">
-                        <i class="fa-brands fa-whatsapp"></i> WHATSAPP
-                    </a>
-                    <a href="mailto:vikashch97600@gmail.com?subject=Opportunity%20Discussion%20-%20Vikash%20Chaurasiya"
-                        class="btn secondary small">
-                        <i class="fa-solid fa-envelope"></i> EMAIL
-                    </a>
-                    <a href="https://www.linkedin.com/in/vikash97600/" target="_blank" rel="noopener"
-                        class="btn outline small">
-                        <i class="fa-brands fa-linkedin"></i> LINKEDIN
-                    </a>
-                    <button type="button" class="btn outline small" id="copySummaryBtn"
-                        title="Copy 1-paragraph summary for applicant tracking">
-                        <i class="fa-regular fa-copy"></i> <span id="copyBtnText">COPY SUMMARY</span>
-                    </button>
-                </div>
-            </div>
+        <div id="certifications">
+            <h3>Certifications</h3>
+            <a class="row" href="assets/images/AWS Cloud_Foundations Training Certificate.pdf">AWS Academy · Cloud Foundations<span>↗</span></a>
+            <a class="row" href="assets/images/IBM Generative Ai.pdf">IBM · Generative AI in Action<span>↗</span></a>
+            <a class="row" href="assets/images/Python course certificate.pdf">Udemy · Web Programming in Python<span>↗</span></a>
+            <details>
+                <summary>More credentials</summary>
+                <a class="row" href="assets/images/SQL Certificate.pdf">Learn More Pro · SQL<span>↗</span></a>
+                <a class="row" href="assets/images/Dsci Cyber Security Certificate.pdf">DSCI · Cybersecurity<span>↗</span></a>
+                <a class="row" href="assets/images/Csharp Microsoft certificate.png">Microsoft &amp; freeCodeCamp · Foundational C#<span>↗</span></a>
+                <a class="row" href="assets/images/ide bootcamp/IDE bootcamp certificate.jpeg">IDE Bootcamp · Participation<span>↗</span></a>
+            </details>
         </div>
+    </section>
+
+    <section id="contact" class="container block pair">
+        <div>
+            <h2>Let’s work together.</h2>
+            <p>I’m looking for Python backend roles. I’d love to hear about your team.</p>
+            <div class="email">
+                <a href="mailto:vikashch97600@gmail.com">vikashch97600@gmail.com</a>
+                <button class="square" data-copy="vikashch97600@gmail.com" aria-label="Copy email"><svg class="icon copy" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h12v12H9zM15 6V3H3v12h3"/></svg></button>
+            </div>
+            <div class="actions">
+                <a class="btn primary" href="mailto:vikashch97600@gmail.com"><svg class="icon mail" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zM3 6l9 7 9-7"/></svg> Email me</a>
+                <a href="https://www.linkedin.com/in/vikash97600/">LinkedIn ↗</a>
+            </div>
+            <div class="social"><a href="https://github.com/Vikash97600">GitHub ↗</a><a href="https://wa.me/919372483191">WhatsApp ↗</a><a href="Vikash-Chaurasiya-Resume.pdf" download>Resume ↓</a></div>
+        </div>
+        <form id="contactForm" class="contact-form" novalidate>
+            <!-- Honeypot Anti-Spam Protection (Visually Hidden) -->
+            <div class="form-group-hp" aria-hidden="true">
+                <label for="contact_company">Do not fill this field</label>
+                <input type="text" id="contact_company" name="_gotcha" tabindex="-1" autocomplete="off">
+            </div>
+            <div class="form-group">
+                <label for="name">Your name</label>
+                <input type="text" id="name" maxlength="100" aria-describedby="nameError" name="name" placeholder="John Doe" required
+                    autocomplete="name">
+                <span class="field-error" id="nameError">Please enter your name.</span>
+            </div>
+            <div class="form-group">
+                <label for="email">Your email</label>
+                <input type="email" id="email" maxlength="150" pattern=".+@.+\..+" aria-describedby="emailError" name="email" placeholder="john@example.com" required
+                    autocomplete="email">
+                <span class="field-error" id="emailError">Please enter a valid email address.</span>
+            </div>
+            <div class="form-group">
+                <label for="message">Your message</label>
+                <textarea id="message" maxlength="5000" aria-describedby="messageError" name="message" rows="4" placeholder="How can I help you?"
+                    required></textarea>
+                <span class="field-error" id="messageError">Please enter your message.</span>
+            </div>
+            <button type="submit" id="contactSubmitBtn" class="btn primary full-width">
+                <span class="btn-text">Send message</span> <span class="arrow">→</span>
+            </button>
+            <div id="contactStatus" class="contact-status" role="status" aria-live="polite"
+                hidden></div>
+        </form>
+    </section>
+</main>
+<footer class="container footer-bottom"><span>© 2026 Vikash R. Chaurasiya</span><a href="#home">Back to top ↑</a></footer>
+<dialog id="brief" aria-labelledby="briefTitle">
+    <header><strong id="briefTitle">Recruiter brief</strong><button data-print>Print / PDF</button><button class="square" aria-label="Close" data-close><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button></header>
+    <div class="brief-body">
+        <h2>Vikash R. Chaurasiya</h2>
+        <strong>Python Backend Developer</strong>
+        <div class="print-contact">
+            <a href="mailto:vikashch97600@gmail.com">vikashch97600@gmail.com</a> ·
+            <a href="https://github.com/Vikash97600">github.com/Vikash97600</a><br>
+            <a href="https://vikash-personal-portfolio.netlify.app/">vikash-personal-portfolio.netlify.app</a>
+        </div>
+        <p>Mumbai, India · Open to relocation<br>MCA ’27 · BCA 8.17 CGPA<br>Open to backend roles</p>
+        <p>Python · Django · REST APIs · MySQL</p>
+        <a class="row" href="projects/panchayat.html"><strong>Panchayat</strong><small>Housing society management</small>↗<span class="print-detail">Built role-based Django workflows for visitor approvals and AI-assisted complaint triage across four user roles.</span></a>
+        <a class="row" href="projects/shiftly.html"><strong>Shiftly</strong><small>Local hiring marketplace</small>↗<span class="print-detail">Implemented location filtering, employer verification and application tracking for a student hiring platform.</span></a>
+        <a class="row" href="projects/lockvault.html"><strong>LockVault</strong><small>Offline password vault</small>↗<span class="print-detail">Combined Web Crypto with IndexedDB to encrypt and store records in the browser for offline access.</span></a>
+        <p>GenAI Ignite 2026 · First place<br>Avishkar · District finalist</p>
+        <button data-copy="Vikash R. Chaurasiya | Python backend developer in Mumbai | MCA 2027 | Python, Django, REST APIs, MySQL | Open to backend roles | https://vikash-personal-portfolio.netlify.app/ | vikashch97600@gmail.com">Copy summary <svg class="icon copy" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h12v12H9zM15 6V3H3v12h3"/></svg></button>
     </div>
-
-    <!-- Floating Back to Top Button -->
-    <button class="back-to-top" id="backToTop" aria-label="Scroll to top">
-        <i class="fas fa-arrow-up"></i>
-    </button>
-
-    <script src="js/main.js"></script>
-    <script src="js/chatbot.js"></script>
+    <footer><a class="btn primary" href="Vikash-Chaurasiya-Resume.pdf" download>Resume <svg class="icon down" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a><a class="btn" href="mailto:vikashch97600@gmail.com">Email me <svg class="icon mail" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zM3 6l9 7 9-7"/></svg></a></footer>
+</dialog>
+<dialog id="viewer" aria-label="Avishkar gallery">
+    <output></output>
+    <button data-step="-1" aria-label="Previous image">←</button>
+    <img alt="Avishkar">
+    <button data-step="1" aria-label="Next image">→</button>
+    <button data-close aria-label="Close gallery"><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+</dialog>
+<script src="js/main.js"></script>
+<script src="js/chatbot.js"></script>
 </body>
-
 </html>

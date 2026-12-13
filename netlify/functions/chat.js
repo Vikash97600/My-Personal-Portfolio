@@ -11,7 +11,7 @@ Your purpose is to answer questions about Vikash's background, projects, technic
 Name: Vikash R. Chaurasiya
 Role: Python Backend Developer & Full-Stack Automation Engineer
 Location: Mumbai, Maharashtra, India
-Availability: Actively open for Python Backend, Software Engineering opportunities, internships, and freelance projects.
+Availability: Open to Python backend roles and relocation.
 
 === CONTACT & LINKS ===
 - Email: vikashch97600@gmail.com
@@ -21,7 +21,7 @@ Availability: Actively open for Python Backend, Software Engineering opportuniti
 - LinkedIn: https://www.linkedin.com/in/vikash97600/
 
 === PROFESSIONAL SUMMARY ===
-Innovative Software Developer specializing in Python backend engineering, REST APIs, and practical AI integrations. Proven track record of architecting scalable systems, including an AI Blog Generator reducing writing time by 90%, the SHIFTLY part-time job marketplace, Panchayat AI Housing Management platform, and client-side zero-knowledge security vault LockVault. Proficient in database engineering (MySQL, PostgreSQL, SQLite) and designing role-based access architectures.
+Vikash builds Django applications, REST APIs and AI workflows. He has worked independently on personal and academic projects since 2024. Do not claim unverified performance numbers, adoption or production usage.
 
 === EDUCATION ===
 1. Master of Computer Applications (M.C.A.)
@@ -61,18 +61,18 @@ Innovative Software Developer specializing in Python backend engineering, REST A
 2. Panchayat (AI-Powered Housing Society Management Platform)
    - Tech: Python, Django, MySQL, Google Gemini API, REST APIs
    - GitHub: https://github.com/Vikash97600/Panchayat-housing-society
-   - Overview: Full-stack platform supporting 4 user roles (Resident, Security Guard, Committee Member, Admin) and 10+ smart modules. Includes AI complaint categorization & priority triage, voice/text bylaw assistant in regional languages, passcode-enabled visitor gatepass management, emergency broadcast alerts, and digital facility booking. Scalable for 1000+ residents with 70%+ efficiency improvement.
+   - Overview: Full-stack platform supporting 4 user roles (Resident, Security Guard, Committee Member, Admin) and 10+ smart modules. Includes AI complaint categorization & priority triage, voice/text bylaw assistant in regional languages, passcode-enabled visitor gatepass management, emergency broadcast alerts, and digital facility booking.
 
 3. LockVault (Zero-Knowledge Client-Side Password Manager)
    - Tech: JavaScript (Vanilla), Web Crypto API, AES-256-GCM, PBKDF2 (100,000 iterations), WebAuthn (Touch ID / Windows Hello), IndexedDB, Service Workers (PWA)
    - Live Demo: https://lock-vault-phi.vercel.app/
    - GitHub: https://github.com/Vikash97600/LockVault
-   - Overview: Pure client-side zero-knowledge password vault. Cryptographic routines execute strictly in browser memory with 0 bytes transmitted to any external server. Features Shannon entropy analysis, versioned password history, 30-day auto-purge trash, and offline PWA functionality.
+   - Overview: Browser-based vault using local encryption and storage. Features Shannon entropy analysis, versioned password history, 30-day auto-purge trash, and offline PWA functionality.
 
 4. AI Blog Generator (YouTube-to-Blog AI Content Pipeline)
    - Tech: Python, Django, yt-dlp, AssemblyAI, LLMs
    - GitHub: https://github.com/Vikash97600/AI-BLOG-GENERATOR-USING-YOUTUBE-VIDEOS
-   - Overview: Converts 20+ minute YouTube videos into structured, publication-ready articles in under 60 seconds (90% writing time reduction, 80%+ transcription accuracy). Includes PDF export, QR/WhatsApp sharing, and Text-to-Speech (TTS) playback.
+   - Overview: Converts YouTube videos into structured article drafts. Includes PDF export, QR/WhatsApp sharing, and Text-to-Speech (TTS) playback.
 
 5. ERMS (Employee Record Management System)
    - Tech: Python, Django, MySQL, Authentication
@@ -161,7 +161,7 @@ exports.handler = async (event, context) => {
         statusCode: 200,
         headers,
         body: JSON.stringify({
-          reply: "Hello! I am Vikash's AI Assistant. The chatbot backend is successfully set up! To activate live AI responses, please add your `GROQ_API_KEY` into your Netlify dashboard under **Site configuration > Environment variables** and trigger a deploy. Once configured, I will immediately start responding using Groq's high-speed Llama 3 model!"
+          reply: "Chat is currently unavailable. Please email Vikash at vikashch97600@gmail.com."
         })
       };
     }
@@ -194,7 +194,7 @@ exports.handler = async (event, context) => {
           statusCode: 200,
           headers,
           body: JSON.stringify({
-            reply: `⚠️ **Groq Authentication Error (401)**: Invalid API Key.\n\nPlease ensure your \`GROQ_API_KEY\` in Netlify (Site configuration > Environment variables) is a valid, active key from [Groq Console](https://console.groq.com/keys) without extra quotes or spaces, and that you have redeployed your site.`
+            reply: "Chat is currently unavailable. Please email Vikash at vikashch97600@gmail.com."
           })
         };
       }
@@ -304,7 +304,7 @@ exports.handler = async (event, context) => {
             statusCode: 200,
             headers,
             body: JSON.stringify({
-              reply: `⚠️ **Groq Authentication Error (401)**: ${parsedMsg}.\n\nPlease ensure your \`GROQ_API_KEY\` in Netlify (Site configuration > Environment variables) is a valid, active key from [Groq Console](https://console.groq.com/keys) without extra quotes or spaces, and that you have redeployed your site.`
+              reply: "Chat is currently unavailable. Please email Vikash at vikashch97600@gmail.com."
             })
           };
         }
@@ -319,20 +319,11 @@ exports.handler = async (event, context) => {
       }
     }
 
-    // If all models failed, provide the exact diagnosis
-    const errorExplanation = lastError
-      ? `Groq API returned (${lastError.status}) for ${lastError.model}: ${lastError.message}`
-      : "Inference service unreachable";
-
-    const availableInfo = availableModelNames.length > 0
-      ? `\n\n**Models available to your API key:** \`${availableModelNames.join('`, `')}\``
-      : '';
-
     return {
       statusCode: 200,
       headers,
       body: JSON.stringify({
-        reply: `⚠️ I had trouble connecting to Groq. **Detail:** ${errorExplanation}.${availableInfo}\n\nIn the meantime, feel free to review Vikash's projects above or connect with him directly via email (vikashch97600@gmail.com) or [WhatsApp](https://wa.me/919372483191)!`
+        reply: "Chat is currently unavailable. Please email Vikash at vikashch97600@gmail.com."
       })
     };
 

@@ -10,6 +10,7 @@
     let isOpen = false;
     let isWaiting = false;
     let history = [];
+    let pendingRequest;
 
     // Netlify API endpoints (primary clean redirect, fallback direct function)
     const PRIMARY_API = '/api/chat';
@@ -29,7 +30,8 @@
         let escaped = text
             .replace(/&/g, '&amp;')
             .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;');
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
 
         // Links: [text](url)
         escaped = escaped.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
@@ -85,44 +87,30 @@
         const widgetMarkup = `
             <div id="vikashChatWidget" class="chat-widget">
                 <!-- Floating Chat Launcher Button -->
-                <button id="chatLauncherBtn" class="chat-launcher-btn" aria-label="Open Vikash AI Assistant" data-tooltip="Ask Vikash AI">
-                    <span class="chat-launcher-pulse"></span>
-                    <span class="chat-launcher-icon">
-                        <i class="fa-solid fa-wand-magic-sparkles"></i>
-                    </span>
-                    <span class="chat-launcher-close-icon">
-                        <i class="fa-solid fa-xmark"></i>
-                    </span>
-                    <span class="chat-launcher-badge">AI</span>
+                <button id="chatLauncherBtn" class="chat-launcher-btn" aria-label="Ask Vikash AI" aria-haspopup="dialog">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11a9 9 0 0 1-12 9l-6 1 1-6a9 9 0 1 1 17-4ZM8 10h8M8 14h5"/></svg>
                 </button>
-
-                <!-- Floating Invite Pill (Shows on entry, dismissible) -->
-                <div id="chatInvitePill" class="chat-invite-pill">
-                    <span class="chat-invite-sparkle">✨</span>
-                    <span class="chat-invite-text">Ask me about my projects & resume!</span>
+                <div id="chatInvitePill" class="chat-invite-pill" hidden>
+                    <button>Ask about my projects or experience</button>
                     <button class="chat-invite-close" id="chatInviteClose" aria-label="Dismiss">&times;</button>
                 </div>
 
-                <!-- Chat Modal Window -->
-                <div id="chatModal" class="chat-modal" role="dialog" aria-modal="true" aria-labelledby="chatModalTitle" aria-hidden="true">
+                <dialog id="chatModal" class="chat-modal" aria-labelledby="chatModalTitle">
                     <!-- Modal Header -->
                     <div class="chat-header">
                         <div class="chat-header-info">
-                            <div class="chat-avatar">
-                                <i class="fa-solid fa-robot"></i>
-                                <span class="status-indicator online"></span>
-                            </div>
+
                             <div>
-                                <h3 id="chatModalTitle" class="chat-title">Vikash AI <span class="chat-model-tag">Groq Llama 3</span></h3>
-                                <p class="chat-subtitle"><span class="chat-live-dot"></span> Online · Grounded Portfolio Assistant</p>
+                                <h3 id="chatModalTitle" class="chat-title">Vikash AI </h3>
+                                <p class="chat-subtitle"><span class="chat-live-dot"></span> Portfolio assistant</p>
                             </div>
                         </div>
                         <div class="chat-header-actions">
                             <button id="chatClearBtn" class="chat-action-btn" title="Reset Conversation" aria-label="Reset Conversation">
-                                <i class="fa-solid fa-rotate-left"></i>
+                                ↻
                             </button>
                             <button id="chatCloseBtn" class="chat-action-btn" title="Close Chat" aria-label="Close Chat">
-                                <i class="fa-solid fa-xmark"></i>
+                                ×
                             </button>
                         </div>
                     </div>
@@ -131,11 +119,9 @@
                     <div id="chatMessages" class="chat-messages" role="log" aria-live="polite">
                         <!-- Welcome Message -->
                         <div class="chat-message assistant">
-                            <div class="message-avatar">
-                                <i class="fa-solid fa-robot"></i>
-                            </div>
+
                             <div class="message-content">
-                                <p>Hi! I'm <strong>Vikash AI</strong>, powered by Groq. Ask me anything about Vikash's projects, technical skills, certifications, education, or resume!</p>
+                                <p><strong>Hi, I’m Vikash AI.</strong> Ask about Vikash’s projects, experience or availability.</p>
                             </div>
                         </div>
 
@@ -143,7 +129,7 @@
                         <div id="chatChipsContainer" class="chat-chips-container">
                             <span class="chat-chips-title">Quick questions:</span>
                             <div class="chat-chips">
-                                <button type="button" class="chat-chip" data-question="Tell me about SHIFTLY">SHIFTLY</button>
+                                <button type="button" class="chat-chip" data-question="Tell me about SHIFTLY">Shiftly</button>
                                 <button type="button" class="chat-chip" data-question="Tell me about Panchayat">Panchayat</button>
                                 <button type="button" class="chat-chip" data-question="What is your backend tech stack?">Backend Stack</button>
                                 <button type="button" class="chat-chip" data-question="What certifications do you hold?">Certifications</button>
@@ -155,16 +141,16 @@
                     <!-- Input Form -->
                     <form id="chatForm" class="chat-form">
                         <div class="chat-input-wrapper">
-                            <input type="text" id="chatInput" class="chat-input" placeholder="Ask about projects, skills, resume..." maxlength="500" autocomplete="off" required>
+                            <input type="text" id="chatInput" class="chat-input" aria-label="Message Vikash AI" placeholder="Ask about my work…" maxlength="500" autocomplete="off" required>
                             <button type="submit" id="chatSendBtn" class="chat-send-btn" aria-label="Send Message">
-                                <i class="fa-solid fa-paper-plane"></i>
+                                ↑
                             </button>
                         </div>
                         <div class="chat-footer-disclaimer">
-                            <span>Powered by Groq Cloud · Grounded in verified portfolio data</span>
+                            <span>AI responses may contain errors.</span>
                         </div>
                     </form>
-                </div>
+                </dialog>
             </div>
         `;
 
@@ -185,7 +171,31 @@
         const inviteClose = document.getElementById('chatInviteClose');
         const chatForm = document.getElementById('chatForm');
         const chatInput = document.getElementById('chatInput');
-        const chipsContainer = document.getElementById('chatChipsContainer');
+        const chipsContainer = document.getElementById('chatMessages');
+        document.getElementById('chatModal').addEventListener('close', closeChat);
+        // Keep the launcher in the header when there is no clear side margin.
+        const compact = matchMedia('(max-width: 1320px)');
+        function placeLauncher() {
+            if (compact.matches) {
+                document.querySelector('#themeToggle').before(launcherBtn);
+                invitePill.hidden = true;
+            } else {
+                document.querySelector('#vikashChatWidget').prepend(launcherBtn);
+            }
+        }
+        placeLauncher();
+        compact.addEventListener('change', placeLauncher);
+        if (!compact.matches) {
+            setTimeout(() => {
+                try {
+                    if (compact.matches || sessionStorage.getItem('inviteSeen') || isOpen || scrollY > 80) return;
+                    sessionStorage.setItem('inviteSeen', 'true');
+                    invitePill.hidden = false;
+                    window.addEventListener('scroll', dismissInvitePill, {once: true});
+                    setTimeout(dismissInvitePill, 5500);
+                } catch {}
+            }, 8500);
+        }
 
         // Toggle chat on launcher click
         if (launcherBtn) {
@@ -242,23 +252,11 @@
             });
         }
 
-        // Close on Escape key
-        document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape' && isOpen) {
-                closeChat();
-            }
-        });
     }
 
     function dismissInvitePill() {
-        const pill = document.getElementById('chatInvitePill');
-        if (pill) {
-            pill.style.opacity = '0';
-            pill.style.transform = 'translateY(10px) scale(0.95)';
-            setTimeout(() => {
-                pill.style.display = 'none';
-            }, 300);
-        }
+        document.getElementById('chatInvitePill').hidden = true;
+        try { sessionStorage.setItem('inviteSeen', 'true'); } catch {}
     }
 
     function toggleChat() {
@@ -276,8 +274,7 @@
         const chatInput = document.getElementById('chatInput');
 
         if (modal) {
-            modal.classList.add('is-open');
-            modal.setAttribute('aria-hidden', 'false');
+            modal.showModal();
         }
         if (launcher) {
             launcher.classList.add('is-active');
@@ -286,7 +283,7 @@
         dismissInvitePill();
 
         setTimeout(() => {
-            if (chatInput) chatInput.focus();
+            if (isOpen && chatInput) chatInput.focus();
             scrollToBottom();
         }, 150);
     }
@@ -297,8 +294,7 @@
         const launcher = document.getElementById('chatLauncherBtn');
 
         if (modal) {
-            modal.classList.remove('is-open');
-            modal.setAttribute('aria-hidden', 'true');
+            if (modal.open) modal.close();
         }
         if (launcher) {
             launcher.classList.remove('is-active');
@@ -330,9 +326,7 @@
 
         if (role === 'assistant') {
             msgDiv.innerHTML = `
-                <div class="message-avatar">
-                    <i class="fa-solid fa-robot"></i>
-                </div>
+
                 <div class="message-content">
                     ${formatMarkdown(content)}
                 </div>
@@ -366,9 +360,7 @@
         typingDiv.className = 'chat-message assistant chat-typing-message';
         typingDiv.id = 'chatTypingIndicator';
         typingDiv.innerHTML = `
-            <div class="message-avatar">
-                <i class="fa-solid fa-robot"></i>
-            </div>
+
             <div class="message-content typing-indicator">
                 <span class="dot"></span>
                 <span class="dot"></span>
@@ -402,55 +394,47 @@
 
         // Render user message
         appendMessage('user', text);
-        history.push({ role: 'user', content: text });
-
-        // Show typing indicator
         showTypingIndicator();
-
+        const controller = new AbortController();
+        pendingRequest = controller;
+        const timer = setTimeout(() => controller.abort(), 25000);
+        const options = {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message: text, history: history.slice(-4) }),
+            signal: controller.signal
+        };
         try {
-            let res;
+            let response;
             try {
-                res = await fetch(PRIMARY_API, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ message: text, history: history.slice(-6) })
-                });
-            } catch (networkErr) {
-                // Try fallback function route
-                res = await fetch(FALLBACK_API, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ message: text, history: history.slice(-6) })
-                });
+                response = await fetch(PRIMARY_API, options);
+            } catch (error) {
+                if (controller.signal.aborted) throw error;
             }
-
-            removeTypingIndicator();
-
-            if (res.ok) {
-                const data = await res.json();
-                const reply = data.reply || "I didn't receive a response. Please ask again!";
-                appendMessage('assistant', reply);
-                history.push({ role: 'assistant', content: reply });
-                saveChatHistory();
-            } else {
-                appendMessage(
-                    'assistant',
-                    "I am currently waiting for the `GROQ_API_KEY` to be linked in Netlify's environment variables. In the meantime, you can review Vikash's projects above or reach him directly via [WhatsApp](https://wa.me/919372483191)!"
-                );
+            if (!response || response.status === 404) {
+                response = await fetch(FALLBACK_API, options);
             }
-        } catch (err) {
+            if (!response.ok) throw Error('Chat unavailable');
+            const { reply } = await response.json();
+            if (typeof reply !== 'string' || !reply.trim()) throw Error('Missing reply');
+            if (pendingRequest !== controller) return;
             removeTypingIndicator();
-            console.warn('Chat request notice:', err);
-            appendMessage(
-                'assistant',
-                "The Netlify backend is currently starting up or offline. Once deployed to Netlify with `GROQ_API_KEY`, live responses will activate instantly! Feel free to email Vikash at vikashch97600@gmail.com."
-            );
+            appendMessage('assistant', reply);
+            history.push({ role: 'user', content: text }, { role: 'assistant', content: reply });
+            saveChatHistory();
+        } catch {
+            if (pendingRequest !== controller) return;
+            removeTypingIndicator();
+            appendMessage('assistant', 'Chat is unavailable right now. Email Vikash at vikashch97600@gmail.com.');
         } finally {
+            clearTimeout(timer);
+            if (pendingRequest !== controller) return;
+            pendingRequest = null;
             isWaiting = false;
             if (sendBtn) sendBtn.disabled = false;
             if (chatInput) {
                 chatInput.disabled = false;
-                chatInput.focus();
+                if (isOpen) chatInput.focus();
             }
         }
     }
@@ -485,6 +469,14 @@
     }
 
     function resetChat() {
+        pendingRequest?.abort();
+        pendingRequest = null;
+        isWaiting = false;
+        document.querySelector('#chatSendBtn').disabled = false;
+        const input = document.querySelector('#chatInput');
+        input.disabled = false;
+        input.value = '';
+        input.focus();
         history = [];
         try {
             sessionStorage.removeItem(STORAGE_KEY);
@@ -494,9 +486,7 @@
         if (messagesContainer) {
             messagesContainer.innerHTML = `
                 <div class="chat-message assistant">
-                    <div class="message-avatar">
-                        <i class="fa-solid fa-robot"></i>
-                    </div>
+
                     <div class="message-content">
                         <p>Conversation reset. Ask me anything about Vikash's projects, technical skills, certifications, education, or resume!</p>
                     </div>
@@ -504,7 +494,7 @@
                 <div id="chatChipsContainer" class="chat-chips-container">
                     <span class="chat-chips-title">Quick questions:</span>
                     <div class="chat-chips">
-                        <button type="button" class="chat-chip" data-question="Tell me about SHIFTLY">SHIFTLY</button>
+                        <button type="button" class="chat-chip" data-question="Tell me about SHIFTLY">Shiftly</button>
                         <button type="button" class="chat-chip" data-question="Tell me about Panchayat">Panchayat</button>
                         <button type="button" class="chat-chip" data-question="What is your backend tech stack?">Backend Stack</button>
                         <button type="button" class="chat-chip" data-question="What certifications do you hold?">Certifications</button>
