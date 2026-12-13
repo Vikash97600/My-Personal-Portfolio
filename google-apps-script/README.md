@@ -62,12 +62,10 @@ Frontend shows confirmed success & resets form
 ### 5. Copy the Web App URL & Configure Portfolio
 1. Copy the **Web app URL** (starts with `https://script.google.com/macros/s/.../exec`).
 2. Open `js/main.js` in your portfolio.
-3. Locate line ~325:
+3. Find the `endpoint` constant in the contact form code and replace its existing URL with your own deployment URL.
+
    ```javascript
-   const GOOGLE_SCRIPT_URL = 'PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE';
+   const endpoint = 'https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec';
    ```
-4. Replace the placeholder string with your copied URL:
-   ```javascript
-   const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycb.../exec';
-   ```
-5. Save the file, commit, and push to deploy on Netlify.
+
+4. Save the file and test a submission against your own spreadsheet. Confirm that the message appears in the `Submissions` tab before deploying the site.
