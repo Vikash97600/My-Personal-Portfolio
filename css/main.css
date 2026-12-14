@@ -160,6 +160,32 @@ html:has(dialog[open]) { overflow: hidden }
 dialog { color: var(--fg); padding: 0; background: var(--card); border-radius: 20px; border: 1px solid var(--line); width: min(530px,94vw); max-height: 92dvh }
 dialog[open] { animation: rise .23s both }
 dialog::backdrop { background: #06050caa; backdrop-filter: blur(7px) }
+.match-trigger .icon,#matcher header button,#matcher .match-line button { color: var(--accent) }
+#matcher { width: min(650px,94vw) }
+#matcher[open] { display: flex; flex-direction: column; overflow: hidden }
+#matcher header,.match-line { display: flex; align-items: center; justify-content: space-between; gap: 10px }
+#matcher header { padding: 10px 12px 10px 22px; border-bottom: 1px solid var(--line) }
+#matcher header button { font-size: 26px; flex: none }
+.match-body { overflow: auto; padding: clamp(16px,4vw,30px); overflow-wrap: anywhere }
+#matcher h2 { font-size: clamp(25px,4vw,32px); margin-bottom: 12px }
+#match-form p { margin-bottom: 12px }
+.match-line button { min-height: 44px; font-size: 14px }
+.match-line button:hover { text-decoration: underline }
+#matcher textarea { background: var(--bg); margin: 0; min-height: 120px }
+#matcher .actions { gap: 10px; margin-top: 22px }
+#matcher .btn:disabled { cursor: wait; opacity: .6 }
+#match-status:not(:empty) { background: var(--tint); border-radius: 10px; padding: 12px 16px; font-size: 14px; color: var(--accent) }
+#match-form:not([hidden]) + #match-status:not(:empty) { margin-top: 14px }
+#match-report { margin-top: 20px }
+#match-evidence h3 { font-size: 18px; margin: 24px 0 10px }
+#match-evidence a { display: grid; gap: 5px; padding: 14px 16px; margin-top: 8px; border: 1px solid var(--line); border-radius: 12px; font-size: 15px }
+#match-evidence a:hover { background: var(--tint); border-color: var(--accent) }
+#match-evidence span { color: var(--accent) }
+#match-evidence > small { margin-top: 20px }
+@media(max-width: 520px) {
+    #matcher .btn { width: 100% }
+    .hero .match-trigger { width: 100% }
+}
 #brief[open],.chat-modal[open] { display: flex; flex-direction: column; overflow: hidden }
 #brief header,#brief footer,.chat-header,.chat-header-actions,.chat-input-wrapper { display: flex; align-items: center; justify-content: space-between; gap: 10px }
 #brief header,.chat-header { padding: 10px 22px; border-bottom: 1px solid var(--line) }

@@ -8,6 +8,11 @@
   to = "/.netlify/functions/chat"
   status = 200
 
+[[redirects]]
+  from = "/api/match"
+  to = "/.netlify/functions/match"
+  status = 200
+
 # Security and caching headers
 [[headers]]
   for = "/*"

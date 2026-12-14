@@ -57,6 +57,14 @@ Open [http://127.0.0.1:8000](http://127.0.0.1:8000). On Windows, you can use `py
 2. To test the function locally, run `netlify dev` from the repository root with the Netlify CLI installed. Open the URL it prints.
 3. For deployment, configure the same variable in Netlify with access for Functions. The assistant displays a contact fallback when the key is missing.
 
+### AI job description matcher
+
+Select **Match a job** on the homepage or open the matcher from the recruiter brief. Try the example and choose AI analysis or the local keyword check. Each report links to relevant projects and credentials and can be downloaded as a text file.
+
+The [match function](netlify/functions/match.js) uses the existing server-side `GROQ_API_KEY` and the `/api/match` redirect. Use `netlify dev` for the AI path. Groq extracts technical terms from the submitted description. The function checks that terms appear in the text. The browser maps them to curated links in [matcher.js](js/matcher.js). Update those links and aliases when adding skills or projects.
+
+The local check works on a static server and runs automatically if AI analysis fails. It detects a fixed vocabulary and cannot interpret negations or seniority. The comparison counts unique terms with linked evidence. It does not measure proficiency. Closing the dialog clears the input and report.
+
 ### Contact form
 
 Follow the [Google Sheets setup guide](google-apps-script/README.md) to deploy your own copy of the script. Replace the `endpoint` constant in [js/main.js](js/main.js) with your web app’s `/exec` URL before testing submissions.
