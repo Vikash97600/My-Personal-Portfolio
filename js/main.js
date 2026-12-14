@@ -144,11 +144,17 @@ document.addEventListener('DOMContentLoaded', () => {
         status.setAttribute('role', 'status');
         status.className = 'copy-result';
         btn.append(status);
+        let reset;
         btn.onclick = async () => {
             try {
                 await navigator.clipboard.writeText(btn.dataset.copy);
-                status.textContent = 'Copied';
-                setTimeout(() => status.textContent = '', 1800);
+                clearTimeout(reset);
+                const rect = btn.getBoundingClientRect();
+                const offscreen = rect.top < 120 || rect.bottom > innerHeight;
+                status.classList.toggle('floating-copy', offscreen);
+                (offscreen ? document.body : btn).append(status);
+                status.textContent = '✓ ' + (btn.dataset.confirm || 'Copied');
+                reset = setTimeout(() => status.textContent = '', 1800);
             } catch {
                 window.prompt('Copy this text', btn.dataset.copy);
             }

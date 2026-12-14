@@ -37,7 +37,7 @@
     <section id="home">
         <div class="container hero">
             <div>
-                <span class="availability">Available for opportunities</span>
+                <span class="availability" data-status="open">Available for opportunities</span>
                 <p class="intro">Hi, I’m <strong>Vikash R. Chaurasiya</strong></p>
                 <h1>Python Backend<br><span>Developer.</span></h1>
                 <p class="lead">I build Django applications, REST APIs and AI tools for everyday tasks, from managing visitor passes to finding local jobs.</p>
@@ -62,6 +62,7 @@
 
     <section id="work" class="container block">
         <h2>Selected projects</h2>
+        <aside id="recent-work" hidden aria-label="Recently viewed projects"></aside>
         <div class="pair">
             <article class="card project flagship">
                 <div class="project-copy">
@@ -202,7 +203,7 @@
             <p>I’m looking for Python backend roles. I’d love to hear about your team.</p>
             <div class="email">
                 <a href="mailto:vikashch97600@gmail.com">vikashch97600@gmail.com</a>
-                <button class="square" data-copy="vikashch97600@gmail.com" aria-label="Copy email"><svg class="icon copy" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h12v12H9zM15 6V3H3v12h3"/></svg></button>
+                <button class="square" data-copy="vikashch97600@gmail.com" data-confirm="Email copied" aria-label="Copy email"><svg class="icon copy" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h12v12H9zM15 6V3H3v12h3"/></svg></button>
             </div>
             <div class="actions">
                 <a class="btn primary" href="mailto:vikashch97600@gmail.com"><svg class="icon mail" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zM3 6l9 7 9-7"/></svg> Email me</a>
@@ -307,6 +308,7 @@
     <button data-close aria-label="Close gallery"><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
 </dialog>
 <script src="js/main.js"></script>
+<script src="js/interactions.js"></script>
 <script src="js/matcher.js"></script>
 <script src="js/chatbot.js"></script>
 </body>

@@ -26,6 +26,12 @@ The [achievements section](https://vikash-personal-portfolio.netlify.app/#recogn
 
 ## How the site works
 
+Press **Ctrl+K** or **⌘K** to navigate, search projects or run actions. On mobile, open **Search** in the homepage menu. Hover or focus a project screenshot to preview its workflow. The homepage displays recently viewed case studies from local storage. **Clear history** removes that list.
+
+To update availability, edit the text and `data-status` on the homepage’s `.availability` element. Use `open`, `limited` or `closed`. Keep the contact section, recruiter brief and assistant profile consistent with that status.
+
+Each case study has a public copy link and a 1200 × 630 social card in `assets/web/*-share.png`. Keep the canonical URL, copy link and sharing metadata in sync if changing domains.
+
 The site uses HTML, CSS and vanilla JavaScript. It supports light and dark themes, responsive WebP images, keyboard navigation and reduced motion. The static pages require no build step.
 
 | Component | Implementation |
