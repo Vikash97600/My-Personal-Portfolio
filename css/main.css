@@ -218,12 +218,91 @@ dialog::backdrop { background: #06050caa; backdrop-filter: blur(7px) }
 .about-body,.experience-bullets { max-width: 750px; font-size: 17px }
 .experience-bullets { color: var(--muted); padding-left: 20px }
 .experience-bullets li + li { margin-top: 16px }
-.flow { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px }
-.expertise-card,.flow li { padding-block: 22px; border-top: 1px solid var(--line) }
-.expertise-category-title,.flow strong { display: block; font-size: 20px; margin-bottom: 15px }
+.expertise-card { padding-block: 22px; border-top: 1px solid var(--line) }
+.expertise-category-title { display: block; font-size: 20px; margin-bottom: 15px }
 .expertise-category-title i { color: var(--accent); margin-right: 6px }
-.flow { list-style: none; padding: 0; color: var(--muted); counter-reset: stages }
-.flow li::before { counter-increment: stages; content: "0" counter(stages); color: var(--accent); font: 14px monospace; display: block; margin-bottom: 12px }
+.architecture-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px }
+.architecture-head .btn { min-width: 190px }
+.flow li { margin-block: 16px }
+.flow.interactive {
+    --gap: clamp(32px,5vw,70px);
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: var(--gap);
+    list-style: none;
+    margin: 24px 0 0;
+    padding: clamp(20px,3vw,40px);
+    border: 1px solid var(--line);
+    border-radius: 18px 18px 0 0;
+    background: radial-gradient(var(--line) 1px,transparent 1px) center / 16px 16px;
+}
+.flow.interactive li { position: relative; margin: 0 }
+.flow button {
+    display: grid;
+    gap: 4px;
+    width: 100%;
+    height: 100%;
+    padding: 16px 8px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--muted);
+    font-size: 14px;
+}
+.flow strong { font-size: 17px; letter-spacing: -.03em }
+.flow button:hover,.flow button[aria-pressed=true] { border-color: var(--accent) }
+.flow button[aria-pressed=true] {
+    background: linear-gradient(var(--glow),var(--glow)),var(--card);
+    box-shadow: 0 0 0 4px var(--glow);
+    color: var(--fg);
+}
+.flow.interactive li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 100%;
+    top: calc(50% - 5px);
+    width: var(--gap);
+    height: 10px;
+    background: var(--muted);
+    clip-path: polygon(0 42%,calc(100% - 8px) 42%,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,calc(100% - 8px) 58%,0 58%);
+}
+.flow.interactive li.passed::after { background: var(--accent) }
+.flow.running li:has([aria-pressed=true])::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    left: 100%;
+    top: calc(50% - 4px);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+    animation: transfer 1.25s linear infinite;
+}
+@keyframes transfer { to { transform: translateX(calc(var(--gap) - 8px)) } }
+.flow-detail { padding: 24px; background: var(--card); border: 1px solid var(--line); border-top: 0; border-radius: 0 0 18px 18px }
+.flow-detail p { margin: 12px 0; max-width: 76ch }
+.flow-detail small { font-family: Consolas,monospace; color: var(--accent) }
+@media(max-width: 800px) {
+    .flow.interactive { --gap: 22px; grid-template-columns: 1fr; padding: 16px }
+    .flow button { grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; text-align: left; padding: 12px }
+    .flow.interactive li:not(:last-child)::after {
+        left: calc(50% - 11px);
+        top: calc(100% + 6px);
+        transform: rotate(90deg);
+    }
+    .flow.running li:has([aria-pressed=true])::before {
+        left: calc(50% - 4px);
+        top: 100%;
+        animation-name: transfer-down;
+    }
+    .flow-detail { padding: 18px }
+}
+@keyframes transfer-down { to { transform: translateY(calc(var(--gap) - 8px)) } }
+@media(prefers-reduced-motion: reduce) {
+    .flow.running li:has([aria-pressed=true])::before { display: none }
+}
 @keyframes rise { from { transform: translateY(12px); opacity: 0 } }
 .enter { animation: rise .38s both }
 @media(max-width: 1040px) {
@@ -278,7 +357,6 @@ dialog::backdrop { background: #06050caa; backdrop-filter: blur(7px) }
     .back-link { font-size: 13px }
     .nav-actions { gap: 4px }
     .case-study-title { font-size: clamp(36px,10vw,58px) }
-    .flow { grid-template-columns: 1fr; gap: 0 }
     .chat-modal .chat-header { padding-inline: 14px }
     .chat-header-actions { gap: 0 }
     .chat-modal .chat-title { font-size: 17px }

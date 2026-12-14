@@ -36,6 +36,7 @@
                 <span class="pill">WebAuthn</span>
             </div>
             <div class="project-links">
+                <a href="#architecture" class="btn">Explore architecture ↓</a>
                 <a href="https://github.com/Vikash97600/LockVault" class="btn primary">View on GitHub ↗</a>
                 <a href="https://lock-vault-phi.vercel.app/" class="btn">Live demo ↗</a>
             </div>
@@ -51,12 +52,36 @@
             <p>I built an offline web app that encrypts records in the browser and stores them in IndexedDB. The demo illustrates the design. Use sample credentials only.</p>
         </div>
     </section>
-    <section class="case-study-section container">
-        <h2>How a record is saved</h2>
+    <section class="case-study-section container" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title">System architecture</h2>
+        <div class="architecture-head">
+            <h3>How a record is saved</h3>
+        </div>
         <ol class="flow">
-            <li><strong>Unlock</strong>The app uses a master password and salt to derive a key with PBKDF2.</li>
-            <li><strong>Encrypt</strong>The Web Crypto API encrypts vault records with AES-GCM before storage.</li>
-            <li><strong>Store locally</strong>IndexedDB holds the encrypted records. A service worker caches the application for offline access.</li>
+            <li>
+                <strong>Browser</strong>
+                <span>Unlock</span>
+                <p>The user enters a master password in the browser. The vault combines it with a salt so that key derivation can happen locally, even offline.</p>
+                <small>Output · Password and salt</small>
+            </li>
+            <li>
+                <strong>PBKDF2</strong>
+                <span>Derive key</span>
+                <p>The prototype runs PBKDF2 with SHA-256 for 100,000 iterations. Increasing the iteration count also increases the time each unlock takes.</p>
+                <small>Output · Encryption key</small>
+            </li>
+            <li>
+                <strong>Web Crypto</strong>
+                <span>Encrypt</span>
+                <p>The browser uses the derived key to encrypt the record with AES-GCM. The record reaches the storage layer in encrypted form.</p>
+                <small>Output · Encrypted record</small>
+            </li>
+            <li>
+                <strong>IndexedDB</strong>
+                <span>Save locally</span>
+                <p>IndexedDB stores the encrypted record on this device. A service worker caches the app for offline use. Clearing site data can remove the only copy of the vault.</p>
+                <small>Output · Local vault entry</small>
+            </li>
         </ol>
 
     </section>
@@ -87,6 +112,7 @@
     <a href="ai-blog-generator.html">Next project · AI Blog Generator →</a>
 </footer>
 <script src="../js/main.js"></script>
+<script src="../js/architecture.js"></script>
 <script src="../js/chatbot.js"></script>
 </body>
 </html>

@@ -37,6 +37,7 @@
                 <span class="pill">OpenRouter</span>
             </div>
             <div class="project-links">
+                <a href="#architecture" class="btn">Explore architecture ↓</a>
                 <a href="https://github.com/Vikash97600/AI-BLOG-GENERATOR-USING-YOUTUBE-VIDEOS" class="btn primary">View on GitHub ↗</a>
 
             </div>
@@ -52,12 +53,36 @@
             <p>I built a Django workflow that turns a video link into a structured draft. Authors can review articles in their dashboard, translate them, listen to them or export them as PDFs.</p>
         </div>
     </section>
-    <section class="case-study-section container">
-        <h2>Processing pipeline</h2>
+    <section class="case-study-section container" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title">System architecture</h2>
+        <div class="architecture-head">
+            <h3>Processing pipeline</h3>
+        </div>
         <ol class="flow">
-            <li><strong>Extract audio</strong>The application uses yt-dlp to select the audio stream for the supplied video.</li>
-            <li><strong>Transcribe</strong>AssemblyAI processes the speech. The application checks the transcription job until the text is ready.</li>
-            <li><strong>Draft and share</strong>A model accessed through OpenRouter organizes the transcript into sections and takeaways for review.</li>
+            <li>
+                <strong>Django</strong>
+                <span>Video link</span>
+                <p>An author submits a YouTube link. Django coordinates extraction, transcription and drafting so the author can stay in one dashboard.</p>
+                <small>Output · Video URL</small>
+            </li>
+            <li>
+                <strong>yt-dlp</strong>
+                <span>Extract audio</span>
+                <p>yt-dlp selects the audio stream to reduce the download size. A chart shown on screen will be missing from the transcript unless the speaker describes it.</p>
+                <small>Output · Audio stream</small>
+            </li>
+            <li>
+                <strong>AssemblyAI</strong>
+                <span>Transcribe</span>
+                <p>AssemblyAI converts speech to text. Django waits longer between successive status checks to reduce requests while the transcription job runs.</p>
+                <small>Output · Transcript</small>
+            </li>
+            <li>
+                <strong>OpenRouter</strong>
+                <span>Draft article</span>
+                <p>A model accessed through OpenRouter turns the transcript into sections and takeaways. The author can edit the draft in the dashboard before translating or exporting it.</p>
+                <small>Output · Editable article</small>
+            </li>
         </ol>
 
     </section>
@@ -88,6 +113,7 @@
     <a href="panchayat.html">Next project · Panchayat →</a>
 </footer>
 <script src="../js/main.js"></script>
+<script src="../js/architecture.js"></script>
 <script src="../js/chatbot.js"></script>
 </body>
 </html>

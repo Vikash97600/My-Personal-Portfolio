@@ -37,6 +37,7 @@
                 <span class="pill">Gemini</span>
             </div>
             <div class="project-links">
+                <a href="#architecture" class="btn">Explore architecture ↓</a>
                 <a href="https://github.com/Vikash97600/Panchayat-housing-society" class="btn primary">View on GitHub ↗</a>
 
             </div>
@@ -52,12 +53,36 @@
             <p>I built a single Django application with separate views for residents, guards, committee members and administrators. It brings together more than ten modules, including visitor approvals, maintenance records, facility booking and emergency alerts.</p>
         </div>
     </section>
-    <section class="case-study-section container">
-        <h2>Complaint workflow</h2>
+    <section class="case-study-section container" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title">System architecture</h2>
+        <div class="architecture-head">
+            <h3>Complaint workflow</h3>
+        </div>
         <ol class="flow">
-            <li><strong>Resident report</strong>A resident submits a complaint. Django links it to the relevant flat and member.</li>
-            <li><strong>Complaint triage</strong>The language model proposes a category and priority in structured JSON.</li>
-            <li><strong>Committee review</strong>Committee members use the dashboard to review the complaint and track its status.</li>
+            <li>
+                <strong>Resident</strong>
+                <span>Report</span>
+                <p>A resident reports a problem in their building. A flat reference gives the committee a way to locate the issue even if the message leaves out the address.</p>
+                <small>Output · Complaint and flat</small>
+            </li>
+            <li>
+                <strong>Django</strong>
+                <span>Link records</span>
+                <p>Django connects the report to the member and their flat. Separate records let the committee look up contact details without copying them into each complaint.</p>
+                <small>Output · Linked complaint</small>
+            </li>
+            <li>
+                <strong>Gemini</strong>
+                <span>Triage</span>
+                <p>Gemini suggests a category and priority. Asking for both fields in JSON lets Django read each value separately, even when residents describe similar problems in different ways.</p>
+                <small>Output · Category and priority</small>
+            </li>
+            <li>
+                <strong>Committee</strong>
+                <span>Review</span>
+                <p>Committee members check the suggestions against the original report. A well-formed response can still underestimate an urgent issue, so the dashboard keeps the report available for review.</p>
+                <small>Output · Tracked complaint</small>
+            </li>
         </ol>
 
     </section>
@@ -88,6 +113,7 @@
     <a href="shiftly.html">Next project · Shiftly →</a>
 </footer>
 <script src="../js/main.js"></script>
+<script src="../js/architecture.js"></script>
 <script src="../js/chatbot.js"></script>
 </body>
 </html>

@@ -37,6 +37,7 @@
                 <span class="pill">JavaScript</span>
             </div>
             <div class="project-links">
+                <a href="#architecture" class="btn">Explore architecture ↓</a>
                 <a href="https://github.com/Vikash97600/SHIFTLY" class="btn primary">View on GitHub ↗</a>
 
             </div>
@@ -52,12 +53,36 @@
             <p>I built separate portals for students, employers and administrators. Students swipe through eligible listings, employers manage applications, and administrators verify businesses and review activity.</p>
         </div>
     </section>
-    <section class="case-study-section container">
-        <h2>From listing to hire</h2>
+    <section class="case-study-section container" id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title">System architecture</h2>
+        <div class="architecture-head">
+            <h3>From listing to hire</h3>
+        </div>
         <ol class="flow">
-            <li><strong>Verify the business</strong>A new employer starts in a pending state. An administrator reviews the account before it can post openings.</li>
-            <li><strong>Find a shift</strong>The Django backend filters nearby shifts by hiring radius. Remote shifts bypass that check.</li>
-            <li><strong>Track applications</strong>Employers review candidates and track open slots. Each side can rate the other after a shift.</li>
+            <li>
+                <strong>Admin portal</strong>
+                <span>Verification</span>
+                <p>An administrator reviews each new employer before it can post openings. This delays the first listing while the business is checked.</p>
+                <small>Output · Verified employer</small>
+            </li>
+            <li>
+                <strong>Employer</strong>
+                <span>Listing</span>
+                <p>The employer publishes a shift with open slots. For local work, the hiring radius determines which students can discover the listing.</p>
+                <small>Output · Published shift</small>
+            </li>
+            <li>
+                <strong>Django</strong>
+                <span>Eligibility</span>
+                <p>Django checks the hiring radius for local work and skips that check for remote shifts. Keeping the rule on the server makes it independent of the swipe interface.</p>
+                <small>Output · Eligible shifts</small>
+            </li>
+            <li>
+                <strong>Student portal</strong>
+                <span>Application</span>
+                <p>Students browse matching shifts and apply. The employer can then review candidates and track the remaining places from a separate dashboard.</p>
+                <small>Output · Application for review</small>
+            </li>
         </ol>
         <div class="featured-media-wrapper admin">
             <a href="../assets/web/shiftly-admin-1500.webp" aria-label="Enlarge Shiftly admin activity log"><img src="../assets/web/shiftly-admin-1500.webp" srcset="../assets/web/shiftly-admin-720.webp 720w, ../assets/web/shiftly-admin-1500.webp 813w" sizes="(max-width: 650px) 90vw, 540px" alt="Shiftly admin activity log" width="813" height="1024" loading="lazy" decoding="async"></a>
@@ -90,6 +115,7 @@
     <a href="lockvault.html">Next project · LockVault →</a>
 </footer>
 <script src="../js/main.js"></script>
+<script src="../js/architecture.js"></script>
 <script src="../js/chatbot.js"></script>
 </body>
 </html>
