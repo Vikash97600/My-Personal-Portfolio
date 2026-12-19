@@ -21,15 +21,18 @@
             detail: 'Django coordinates audio extraction, speech recognition and article drafting.',
             skills: ['Python', 'Django', 'AssemblyAI', 'OpenRouter', 'Speech-to-text', 'AI integration', 'LLMs', 'yt-dlp']
         },
-        {
-            title: 'Technical expertise', path: '#expertise',
-            skills: ['Git', 'GitHub', 'Postman', 'VS Code', 'PostgreSQL', 'SQLite', 'Django ORM', 'Django REST Framework']
-        },
         { title: 'SQL certificate', path: 'assets/images/SQL Certificate.pdf', skills: ['SQL'] },
         { title: 'AWS Cloud Foundations', path: 'assets/images/AWS Cloud_Foundations Training Certificate.pdf', skills: ['AWS'] },
         { title: 'Foundational C#', path: 'assets/images/Csharp Microsoft certificate.png', skills: ['C#'] },
         { title: 'Generative AI in Action', path: 'assets/images/IBM Generative Ai.pdf', skills: ['Generative AI'] }
     ];
+    // Prefer a project or certificate when it already documents a listed skill.
+    const documented = new Set(sources.flatMap(source => source.skills.map(skill => skill.toLowerCase())));
+    const listed = [...document.querySelectorAll('#expertise .skill small')]
+        .flatMap(row => row.textContent.split(',').map(skill => skill.trim()))
+        .filter(skill => skill && !documented.has(skill.toLowerCase()));
+    sources.push({ title: 'Technical expertise', path: '#expertise', skills: listed });
+
     const aliases = {
         'REST APIs': ['REST', 'REST API', 'RESTful', 'RESTful API', 'RESTful APIs'],
         'Role-based access control': ['RBAC', 'role based access control'],
@@ -43,12 +46,16 @@
         'VS Code': ['Visual Studio Code'],
         'AWS': ['Amazon Web Services'],
         'C#': ['C sharp'],
+        HTML: ['HTML5'], CSS: ['CSS3'], Bootstrap: ['Bootstrap 5'],
+        React: ['React.js', 'ReactJS'], Vue: ['Vue.js', 'VueJS'],
+        'Next.js': ['NextJS', 'Next JS'], 'Node.js': ['NodeJS', 'Node JS'],
+        'Tailwind CSS': ['Tailwind', 'TailwindCSS'], TypeScript: ['TS'],
         PostgreSQL: ['Postgres'], JavaScript: ['JS'], Gemini: ['Google Gemini', 'Gemini API']
     };
     const keywords = new Map();
-    const extra = ['Docker', 'Kubernetes', 'Redis', 'Celery', 'FastAPI', 'Flask', 'Java', 'Spring Boot',
-        'TypeScript', 'React', 'Node.js', 'GraphQL', 'MongoDB', 'Go', 'Rust', 'Azure', 'GCP', 'CI/CD',
-        'Terraform', 'Linux', 'Pytest', 'Pandas', 'NumPy', 'Kafka', 'Microservices', 'HTML', 'CSS', 'Angular'];
+    const extra = ['Kubernetes', 'Redis', 'Celery', 'FastAPI', 'Flask', 'Java', 'Spring Boot',
+        'GraphQL', 'Go', 'Rust', 'Azure', 'GCP', 'CI/CD',
+        'Terraform', 'Linux', 'Pytest', 'Pandas', 'NumPy', 'Kafka', 'Microservices', 'Angular'];
     for (const name of [...sources.flatMap(source => source.skills), ...extra]) {
         for (const term of [name, ...aliases[name] || []]) keywords.set(term.toLowerCase(), name);
     }

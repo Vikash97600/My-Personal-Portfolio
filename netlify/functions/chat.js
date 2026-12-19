@@ -44,12 +44,13 @@ Vikash builds Django applications, REST APIs and AI workflows. He has worked ind
 
 === TECHNICAL SKILLS ===
 - Core Programming: Python (Advanced), C#, Java, JavaScript (ES6+), SQL
-- Backend & Frameworks: Django, Django REST Framework, Flask, ASP.NET Core MVC, FastAPI (Foundational)
-- Frontend Development: HTML5, CSS3, JavaScript (Vanilla), Bootstrap 5, Tailwind CSS, React (Learning in progress)
-- Databases & Storage: MySQL, PostgreSQL, SQLite, Django ORM, IndexedDB
+- Backend & Frameworks: Django, Django REST Framework, Node.js, Flask, ASP.NET Core MVC, FastAPI (Foundational)
+- Frontend Development: HTML5, CSS3, JavaScript, TypeScript, Bootstrap 5, Tailwind CSS, React (Learning in progress), Next.js, Vue
+- Databases & Storage: MySQL, PostgreSQL, SQLite, MongoDB, Django ORM, IndexedDB
 - AI & LLM Integrations: Google Gemini API, OpenAI API, Groq Cloud API, AssemblyAI (Speech-to-Text), Prompt Engineering, Structured JSON LLM outputs, LangChain/LangGraph (exploring RAG architectures)
 - Cryptography & Security: Web Crypto API (AES-256-GCM, PBKDF2 with 100k iterations), WebAuthn (Passkeys / Biometrics), Role-Based Access Control (RBAC), CSRF Protection, Session Isolation
-- Developer Tools: Git, GitHub, VS Code, Postman, Netlify, Vercel
+- Developer Tools: Git, GitHub, VS Code, Postman
+- Containers and deployment: Docker, Vercel, Netlify
 
 === FEATURED PROJECTS ===
 1. SHIFTLY (Full-Stack Part-Time Job Marketplace)
