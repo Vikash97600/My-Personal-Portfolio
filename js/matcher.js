@@ -193,18 +193,27 @@
         request = controller;
         form.querySelectorAll('[type=submit]').forEach(button => button.disabled = true);
         status.textContent = 'Finding technical requirements…';
-        const timeout = setTimeout(() => controller.abort(), 12000);
+        const timeout = setTimeout(() => controller.abort(), 15000);
+        let reason = 'Could not reach the AI service.';
         try {
             const response = await fetch('/api/match', {
                 method: 'POST', headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ description }), signal: controller.signal
             });
-            if (!response.ok) throw new Error();
+            if (!response.ok) {
+                const { error } = await response.json().catch(() => ({}));
+                if (error === 'busy') reason = 'AI request limit reached. Please try again later.';
+                else if (error === 'configuration' || error === 'authorization') reason = 'The AI service needs a configuration update.';
+                else if (error === 'timeout') reason = 'AI analysis timed out.';
+                else reason = 'AI analysis is temporarily unavailable.';
+                throw new Error();
+            }
             const { terms } = await response.json();
             if (!Array.isArray(terms)) throw new Error();
             if (request === controller) render(terms, 'AI analysis · Review the extracted requirements against the original description.');
         } catch {
-            if (request === controller) render(local(), 'AI unavailable. Showing local keyword mentions, including optional or excluded terms.');
+            if (controller.signal.aborted) reason = 'AI analysis timed out.';
+            if (request === controller) render(local(), reason + ' Showing local keyword mentions, including optional or excluded terms.');
         } finally {
             clearTimeout(timeout);
             if (request === controller) request = null;

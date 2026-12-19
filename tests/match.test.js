@@ -32,11 +32,35 @@ test('only returns unique complete terms found in the job text', async t => {
     ]);
 });
 
+test('retries a retired model with a second structured-output model', async t => {
+    const models = [];
+    t.mock.method(global, 'fetch', async (_, options) => {
+        const body = JSON.parse(options.body);
+        models.push(body.model);
+        assert.equal(body.response_format.json_schema.strict, true);
+        if (models.length === 1) return { ok: false, status: 400 };
+        const content = JSON.stringify({ skills: ['Python'], preferred: ['Redis'] });
+        return { ok: true, json: async () => ({ choices: [{ message: { content } }] }) };
+    });
+    const result = await post('Python required. Redis preferred.');
+    assert.deepEqual(models, ['openai/gpt-oss-120b', 'openai/gpt-oss-20b']);
+    assert.equal(result.statusCode, 200);
+    assert.deepEqual(JSON.parse(result.body).terms[1], { name: 'Redis', preferred: true });
+});
+
+test('does not retry invalid credentials or leak provider details', async t => {
+    const fetch = t.mock.method(global, 'fetch', async () => ({ ok: false, status: 401 }));
+    const result = await post('Python');
+    assert.equal(fetch.mock.callCount(), 1);
+    assert.equal(result.statusCode, 503);
+    assert.deepEqual(JSON.parse(result.body), { error: 'authorization' });
+});
+
 test('signals fallback without exposing upstream errors or credentials', async t => {
     t.mock.method(global, 'fetch', async () => ({ ok: true, json: async () => ({ choices: [] }) }));
     const result = await post('Django');
     assert.equal(result.statusCode, 502);
-    assert.equal(result.body, '{}');
+    assert.deepEqual(JSON.parse(result.body), { error: 'response' });
     delete process.env.GROQ_API_KEY;
     assert.equal((await post('Python')).statusCode, 503);
 });
