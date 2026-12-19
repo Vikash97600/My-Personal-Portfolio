@@ -67,3 +67,22 @@ test('signals fallback without exposing upstream errors or credentials', async t
 
 // This test file runs in an isolated Node test process with mocked fetch.
 process.env.GROQ_API_KEY = 'test-only';
+
+test('Vercel route forwards the parsed body and matcher response', async t => {
+    const route = require('../api/match');
+    const content = JSON.stringify({ skills: ['Python'], preferred: [] });
+    t.mock.method(global, 'fetch', async () => ({
+        ok: true, json: async () => ({ choices: [{ message: { content } }] })
+    }));
+    process.env.GROQ_API_KEY = 'test-only';
+    const headers = {};
+    const res = {
+        setHeader(name, value) { headers[name] = value; },
+        status(code) { this.code = code; return this; },
+        send(body) { this.body = JSON.parse(body); }
+    };
+    await route({ method: 'POST', body: { description: 'Python developer' } }, res);
+    assert.equal(res.code, 200);
+    assert.equal(headers['Cache-Control'], 'no-store');
+    assert.deepEqual(res.body.terms, [{ name: 'Python', preferred: false }]);
+});
